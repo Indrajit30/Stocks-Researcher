@@ -75,6 +75,7 @@ function CitationRow({
         filingDate={filing.filing_date || ""}
         chunkId={citation.chunk_id}
         sourceUrl={citation.source_url}
+        indexId={filing.index_id}
       />
     </>
   );

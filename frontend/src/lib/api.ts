@@ -1,7 +1,6 @@
 // API Client for Stock Intelligence Backend
 
-// export const API_BASE = "http://127.0.0.1:8000";
-export const API_BASE = "https://venessa-nonpreventable-tanisha.ngrok-free.dev";
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 // Types for the API responses
 export interface Company {
@@ -20,6 +19,9 @@ export interface Metrics {
 }
 
 export interface Filing {
+  index_id?: string;
+  accession_number?: string;
+  report_date?: string;
   form?: string;
   filing_date?: string;
   source_url?: string;
@@ -105,6 +107,8 @@ export interface CapexFinancing {
 }
 
 export interface EquityReport {
+  report_id?: string;
+  status?: "complete" | "partial";
   ticker: string;
   asof?: string;
   company: Company;
@@ -204,7 +208,8 @@ export async function fetchChunk(
   ticker: string,
   form: string,
   filingDate: string,
-  chunkId: string
+  chunkId: string,
+  indexId?: string
 ): Promise<ChunkResponse> {
   const params = new URLSearchParams({
     ticker: ticker.toUpperCase(),
@@ -213,10 +218,12 @@ export async function fetchChunk(
     chunk_id: chunkId,
   });
 
+  if (indexId) params.set("index_id", indexId);
   const response = await fetch(`${API_BASE}/filings/chunk?${params}`, {
     method: "GET",
     headers: {
       "Accept": "application/json",
+      "ngrok-skip-browser-warning": "true",
     },
   });
 
@@ -230,14 +237,16 @@ export async function fetchChunk(
 export function getPdfDownloadUrl(
   ticker: string,
   refresh: boolean = false,
-  reindex: boolean = false
+  reindex: boolean = false,
+  reportId?: string
 ): string {
   const params = new URLSearchParams({
     ticker: ticker.toUpperCase(),
-    refresh: refresh.toString(),
-    reindex: reindex.toString(),
+    refresh: "false",
+    reindex: "false",
   });
 
+  if (reportId) params.set("report_id", reportId);
   return `${API_BASE}/equity_report.pdf?${params}`;
 }
 

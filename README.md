@@ -126,8 +126,8 @@ cd Stocks-Researcher
 
 ### 2. Backend setup
 ```bash
-python -m venv venv
-source venv/bin/activate   # Mac/Linux
+python3 -m venv .venv
+source .venv/bin/activate   # Mac/Linux
 pip install -r requirements.txt
 ```
 Before starting the backend, create a .env file in the root directory of the project.
@@ -155,13 +155,11 @@ http://127.0.0.1:8000
 
 ---
 
-### 4. Expose the backend (required for the frontend)
-```bash
-ngrok http 8000
-```
+### 4. Frontend API configuration
 
-💡 The frontend expects a publicly accessible API endpoint.  
-Ngrok creates a secure tunnel to your local machine and provides a temporary public URL.
+The frontend defaults to `http://127.0.0.1:8000`; a tunnel is optional.
+To use another backend, copy `frontend/.env.example` to `frontend/.env` and set
+`VITE_API_BASE_URL`. Restart Vite after changing it. Never put provider keys in frontend environment variables.
 
 ---
 
@@ -175,6 +173,40 @@ npm run dev
 ---
 
 Open the URL shown in the terminal to access the UI.
+
+---
+
+## Phase 1 performance workflow
+
+Phase 1 keeps the existing models, FAISS dense retrieval, report sections and PDF renderer.
+The workflow now shares one filing index, batches and caches fixed question embeddings,
+executes independent stages in bounded threads, and generates the executive summary once.
+Source caches have separate freshness limits and versioned ingestion/index manifests.
+Partial reports include `_errors` and are not cached as complete results. PDF downloads
+use the displayed report's immutable `report_id` snapshot.
+
+Copy `.env.example` to `.env` for the full list of limits, TTLs and model settings.
+Logs include request IDs, stage/cache/retry metadata, provider token usage and estimated
+OpenAI cost; source text, prompts, API keys and raw exceptions are excluded.
+See [Phase 1 results and operating notes](docs/phase1-results.md) for measurements,
+compatibility notes, limitations and the opt-in live benchmark.
+
+Run offline verification from the repository root:
+
+```bash
+python -B -m unittest discover -s tests -v
+python -B scripts/benchmark_phase1.py --baseline-ref e3389a3 --label baseline --output docs/benchmarks/phase1-baseline.json
+python -B scripts/benchmark_phase1.py --output docs/benchmarks/phase1-optimized.json
+cd frontend
+npm ci
+npm run build
+npx tsc --noEmit -p tsconfig.app.json
+```
+
+Benchmarks use synthetic fixtures with fixed provider delays; they make no live calls.
+The original backend is read from Git into a temporary directory for the baseline,
+without checking out or modifying your working tree. Tests require Python 3.12 and
+the packages in `requirements.txt`; no additional test framework is needed.
 
 ---
 

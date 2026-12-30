@@ -6,10 +6,11 @@ interface PdfDownloadProps {
   ticker: string;
   refresh: boolean;
   reindex: boolean;
+  reportId?: string;
 }
 
-export function PdfDownload({ ticker, refresh, reindex }: PdfDownloadProps) {
-  const downloadUrl = getPdfDownloadUrl(ticker, refresh, reindex);
+export function PdfDownload({ ticker, refresh, reindex, reportId }: PdfDownloadProps) {
+  const downloadUrl = getPdfDownloadUrl(ticker, refresh, reindex, reportId);
 
   return (
     <Button

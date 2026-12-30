@@ -137,7 +137,8 @@ const Index = () => {
             {/* PDF Download */}
             <div className="flex justify-center pt-4 pb-8">
               <PdfDownload
-                ticker={queryParams.ticker}
+                ticker={report.ticker}
+                reportId={report.report_id}
                 refresh={queryParams.refresh}
                 reindex={queryParams.reindex}
               />

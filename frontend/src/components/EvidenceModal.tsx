@@ -18,6 +18,7 @@ interface EvidenceModalProps {
   filingDate: string;
   chunkId: string;
   sourceUrl?: string;
+  indexId?: string;
 }
 
 export function EvidenceModal({
@@ -28,6 +29,7 @@ export function EvidenceModal({
   filingDate,
   chunkId,
   sourceUrl,
+  indexId,
 }: EvidenceModalProps) {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<ChunkResponse | null>(null);
@@ -40,7 +42,7 @@ export function EvidenceModal({
     setError(null);
     
     try {
-      const result = await fetchChunk(ticker, form, filingDate, chunkId);
+      const result = await fetchChunk(ticker, form, filingDate, chunkId, indexId);
       setData(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load evidence");
