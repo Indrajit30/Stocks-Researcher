@@ -43,6 +43,8 @@ def main():
         sys.path.insert(0, str(source_root))
     os.environ.update(FMP_API_KEY='fixture', OPENAI_API_KEY='fixture', NEWS_API_KEY='fixture',
                       SEC_USER_AGENT='Fixture (fixture@example.test)', EMBEDDING_DIMENSIONS='8',
+                      OPENAI_MODEL='gpt-4o-mini', EMBEDDING_MODEL='text-embedding-3-small',
+                      RETRIEVAL_MODE='dense', RERANK_REPORTS='false',
                       PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false')
     from tests.fixture_runtime import FixtureRuntime, HTML
     output = args.output.resolve()

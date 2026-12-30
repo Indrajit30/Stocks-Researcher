@@ -28,10 +28,14 @@ export interface Filing {
 }
 
 export interface Citation {
+  evidence_id?: string;
+  accession_number?: string;
+  period_end?: string;
+  filing_date?: string;
   chunk_id: string;
   section?: string;
   source_url?: string;
-  score?: number;
+  score?: number | null;
 }
 
 export interface Bullet {

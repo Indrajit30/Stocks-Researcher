@@ -210,6 +210,33 @@ the packages in `requirements.txt`; no additional test framework is needed.
 
 ---
 
+## Phase 2 financial evidence and research APIs
+
+Phase 2 adds table-aware ingestion, bounded 10-Q/10-K history, date/company/period
+filters, optional BM25 + FAISS rank fusion, cited section comparisons, and a local
+SQLite SEC XBRL query service. News now checks entity relevance, publication times,
+publishers and duplicate URLs/headlines. The existing report and PDF remain available.
+
+Dense retrieval remains the default. Hybrid and local reranking are independent
+opt-ins until evaluated with real issuer embeddings. No core dependency, Redis,
+database server, model download or paid reranker is required.
+
+The additive endpoints are `/filings/history`, `/filings/search`, `/filings/compare`,
+`/financials/ingest` and `/financials/metric`. See
+[Phase 2 API examples, measurements and limitations](docs/phase2-results.md).
+
+Run the offline retrieval ablation with:
+
+```bash
+python -B scripts/eval_phase2.py --rerank --output docs/benchmarks/phase2-retrieval.json
+```
+
+This uses authored synthetic financial examples and makes no provider calls.
+The Phase 2 notes include a separate opt-in command for real embeddings with an
+explicit $0.01 estimated cost cap. No live benchmark was run during implementation.
+
+---
+
 ## 🔮 Future Scope
 
 - 📰 **Improve news accuracy**  

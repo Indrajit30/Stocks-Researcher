@@ -1,0 +1,482 @@
+{
+  "version": "authored-finance-topics-v1",
+  "license": "Original synthetic examples authored for this repository; no external filing text.",
+  "split": "held-out from unit-test retrieval examples; no learned model or parameter tuning",
+  "embedding_note": "Fixed synthetic topic vectors, not OpenAI embeddings. Documents in the same topic intentionally share a semantic vector.",
+  "corpus": [
+    {
+      "id": "revolver",
+      "text": "SYNTHETIC FIXTURE. The Atlas revolving credit facility provides undrawn borrowing capacity subject to a leverage covenant.",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "topic": "liquidity"
+    },
+    {
+      "id": "maturity",
+      "text": "SYNTHETIC FIXTURE. Senior unsecured notes mature in calendar 2028 and require scheduled principal repayment.",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "topic": "liquidity"
+    },
+    {
+      "id": "lease",
+      "text": "SYNTHETIC FIXTURE. Finance lease obligations fund equipment; operating leases cover offices.",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "topic": "liquidity"
+    },
+    {
+      "id": "buyback",
+      "text": "SYNTHETIC FIXTURE. The board authorized a share repurchase program, funded from existing cash.",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "topic": "liquidity"
+    },
+    {
+      "id": "dividend",
+      "text": "SYNTHETIC FIXTURE. Quarterly common dividends are paid from cash reserves under the dividend policy.",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "topic": "liquidity"
+    },
+    {
+      "id": "collateral",
+      "text": "SYNTHETIC FIXTURE. Secured borrowings pledge receivables as collateral and restrict asset sales.",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "topic": "liquidity"
+    },
+    {
+      "id": "subscription",
+      "text": "SYNTHETIC FIXTURE. Subscription software revenue is recurring and recognized over contract terms.",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "topic": "operations"
+    },
+    {
+      "id": "device",
+      "text": "SYNTHETIC FIXTURE. Device revenue is transactional and depends on product launch seasonality.",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "topic": "operations"
+    },
+    {
+      "id": "cloud",
+      "text": "SYNTHETIC FIXTURE. Cloud infrastructure growth is driven by enterprise compute demand.",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "topic": "operations"
+    },
+    {
+      "id": "retention",
+      "text": "SYNTHETIC FIXTURE. Net customer retention measures expansion and contraction within existing subscriptions.",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "topic": "operations"
+    },
+    {
+      "id": "geography",
+      "text": "SYNTHETIC FIXTURE. European operations account for a disclosed international sales region.",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "topic": "operations"
+    },
+    {
+      "id": "channel",
+      "text": "SYNTHETIC FIXTURE. Distributor channels sell devices through third party resellers.",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "topic": "operations"
+    },
+    {
+      "id": "cyber",
+      "text": "SYNTHETIC FIXTURE. Cybersecurity ransomware attacks may disrupt services and expose customer records.",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "topic": "risks"
+    },
+    {
+      "id": "regulatory",
+      "text": "SYNTHETIC FIXTURE. Antitrust regulation and competition investigations may constrain business practices.",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "topic": "risks"
+    },
+    {
+      "id": "fx",
+      "text": "SYNTHETIC FIXTURE. Foreign exchange currency fluctuations affect translated international revenue.",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "topic": "risks"
+    },
+    {
+      "id": "supply",
+      "text": "SYNTHETIC FIXTURE. Semiconductor supply shortages can delay hardware manufacturing.",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "topic": "risks"
+    },
+    {
+      "id": "rates",
+      "text": "SYNTHETIC FIXTURE. Interest rate increases raise variable rate borrowing costs.",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "topic": "risks"
+    },
+    {
+      "id": "concentration",
+      "text": "SYNTHETIC FIXTURE. Customer concentration increases dependence on a few large enterprise buyers.",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "topic": "risks"
+    },
+    {
+      "id": "revenue",
+      "text": "SYNTHETIC FIXTURE. The revenue table reports sales of USD 110 million for the current quarter.",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topic": "financials"
+    },
+    {
+      "id": "operating",
+      "text": "SYNTHETIC FIXTURE. Operating income of USD 22 million is the disclosed operating profitability measure.",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topic": "financials"
+    },
+    {
+      "id": "eps",
+      "text": "SYNTHETIC FIXTURE. Diluted earnings per share are USD 1.10 for the three month period.",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topic": "financials"
+    },
+    {
+      "id": "cashflow",
+      "text": "SYNTHETIC FIXTURE. Net cash provided by operating activities is reported as a cumulative cash flow value.",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topic": "financials"
+    },
+    {
+      "id": "capex",
+      "text": "SYNTHETIC FIXTURE. Capital expenditures include PP&E acquisition payments for data center equipment.",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topic": "financials"
+    },
+    {
+      "id": "tax",
+      "text": "SYNTHETIC FIXTURE. The effective income tax rate reflects jurisdictional mix and tax credits.",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "topic": "financials"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q_revolver",
+      "question": "Which borrowing facility has a leverage covenant?",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "revolver"
+      ]
+    },
+    {
+      "id": "q_maturity",
+      "question": "When do senior unsecured notes require principal repayment?",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "maturity"
+      ]
+    },
+    {
+      "id": "q_lease",
+      "question": "Which obligations finance leased equipment?",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "lease"
+      ]
+    },
+    {
+      "id": "q_buyback",
+      "question": "How is the share repurchase authorization funded?",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "buyback"
+      ]
+    },
+    {
+      "id": "q_subscription",
+      "question": "Is subscription revenue recurring?",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "subscription"
+      ]
+    },
+    {
+      "id": "q_device",
+      "question": "What causes device product revenue seasonality?",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "device"
+      ]
+    },
+    {
+      "id": "q_cloud",
+      "question": "What drives enterprise cloud compute growth?",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "cloud"
+      ]
+    },
+    {
+      "id": "q_retention",
+      "question": "What does net customer retention measure?",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "retention"
+      ]
+    },
+    {
+      "id": "q_cyber",
+      "question": "What ransomware cybersecurity risk threatens customer records?",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "cyber"
+      ]
+    },
+    {
+      "id": "q_regulatory",
+      "question": "What antitrust regulatory investigations are disclosed?",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "regulatory"
+      ]
+    },
+    {
+      "id": "q_fx",
+      "question": "How do foreign exchange fluctuations affect revenue?",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "fx"
+      ]
+    },
+    {
+      "id": "q_supply",
+      "question": "What semiconductor supply risk can delay manufacturing?",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "relevant_ids": [
+        "supply"
+      ]
+    },
+    {
+      "id": "q_revenue",
+      "question": "Where is current quarter revenue of USD 110 million disclosed?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relevant_ids": [
+        "revenue"
+      ]
+    },
+    {
+      "id": "q_operating",
+      "question": "Which measure reports operating income profitability?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relevant_ids": [
+        "operating"
+      ]
+    },
+    {
+      "id": "q_eps",
+      "question": "What is the diluted earnings per share disclosure?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relevant_ids": [
+        "eps"
+      ]
+    },
+    {
+      "id": "q_capex",
+      "question": "Which PP&E payments fund data center capital expenditures?",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "relevant_ids": [
+        "capex"
+      ]
+    }
+  ]
+}

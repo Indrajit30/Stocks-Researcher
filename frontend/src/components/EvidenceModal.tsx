@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -35,26 +35,18 @@ export function EvidenceModal({
   const [data, setData] = useState<ChunkResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const loadChunk = async () => {
-    if (data) return; // Already loaded
-    
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
     setLoading(true);
+    setData(null);
     setError(null);
-    
-    try {
-      const result = await fetchChunk(ticker, form, filingDate, chunkId, indexId);
-      setData(result);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load evidence");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Load when opened
-  if (isOpen && !data && !loading && !error) {
-    loadChunk();
-  }
+    fetchChunk(ticker, form, filingDate, chunkId, indexId)
+      .then(result => { if (active) setData(result); })
+      .catch(err => { if (active) setError(err instanceof Error ? err.message : "Failed to load evidence"); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [isOpen, ticker, form, filingDate, chunkId, indexId]);
 
   const handleClose = () => {
     setData(null);
