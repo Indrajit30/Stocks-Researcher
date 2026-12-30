@@ -237,6 +237,30 @@ explicit $0.01 estimated cost cap. No live benchmark was run during implementati
 
 ---
 
+## Phase 3 bounded custom research
+
+`POST /research` adds typed read-only tools, bounded planning/correction, deterministic
+financial arithmetic, a canonical claim/evidence ledger and structured output.
+`GET /research/{research_id}.pdf?ticker=MSFT` downloads its immutable cited snapshot.
+Standard reports retain fixed orchestration and existing defaults.
+
+Model roles and limits are in `.env.example`. Strong-model escalation and exact
+draft caching are disabled by default. Optional standard-report verification is
+conservative and removes metrics without typed evidence; review its trade-offs
+before enabling it. Qualitative research returns matched source excerpts rather
+than treating an LLM judge as proof of a paraphrase.
+
+See [Phase 3 API examples, measurements and remaining quality gates](docs/phase3-results.md).
+Run the synthetic research ablation without provider calls:
+
+```bash
+python -B scripts/eval_phase3.py --output docs/benchmarks/phase3-research.json
+```
+
+Phase 4 has not started.
+
+---
+
 ## 🔮 Future Scope
 
 - 📰 **Improve news accuracy**  

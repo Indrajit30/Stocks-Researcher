@@ -1,0 +1,4879 @@
+{
+  "label": "phase3",
+  "revision": "213e41d25f42325b19703322def311d1aa652962",
+  "date_utc": "2026-12-30T20:08:12.118501+00:00",
+  "backend_source_sha256": "2fd4f3d5a8450e8a182268864041ab8b4c07e6f205836c16af0bd6433dceed2e",
+  "source_state": "working_tree",
+  "python": "3.12.2",
+  "platform": "macOS-14.5-arm64-arm-64bit",
+  "dataset": "synthetic-filing-v1",
+  "filing_sha256": "52d7a1acdc52160570277c010a0935bd615d874f2f97a25110bceaf624497b09",
+  "model": "gpt-4o-mini",
+  "embedding_model": "text-embedding-3-small",
+  "fixture_embedding_dimensions": 8,
+  "temperature": 0.2,
+  "provider_delay_seconds": 0.02,
+  "real_api_calls": 0,
+  "actual_cost_usd": 0,
+  "usage_note": "Provider usage is synthetic (1000 input/100 output tokens per chat); not measured live tokens or billing.",
+  "quality_note": "Output hashes check fixture contract/evidence parity only; no real-world answer-quality claim.",
+  "samples_per_scenario": 9,
+  "rows": [
+    {
+      "ticker": "MSFT",
+      "sample": 0,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 232.822,
+      "counts": {
+        "http_calls": 2,
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "sec_metadata": 26.246,
+        "filing_metadata": 26.259,
+        "profile": 26.494,
+        "news": 26.218,
+        "financial_snapshot": 71.347,
+        "sec_download": 25.089,
+        "parsing_chunking": 0.619,
+        "ingestion": 0.996,
+        "embedding": 50.085,
+        "index_read_build": 27.518,
+        "retrieval": 2.7399999999999998,
+        "filing_preparation": 83.007,
+        "llm": 350.01599999999996,
+        "rag_0": 25.074,
+        "rag_3": 25.032,
+        "rag_1": 25.144,
+        "rag_2": 25.134,
+        "revenue_characteristics": 24.963,
+        "segments": 25.522,
+        "geographies": 25.333,
+        "kpis": 25.297,
+        "strengths": 25.066,
+        "opportunities": 24.989,
+        "capex": 25.3,
+        "weaknesses": 25.437,
+        "threats": 25.373,
+        "executive_synthesis": 25.668,
+        "report_total": 232.521
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "2891fb2c4ba84b24bc5d5d0161dc620c",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 232.789,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 25.025
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 25.031
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 25.037
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 25.015
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.118
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 25.119
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 24.93
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 25.378
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 25.306
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 25.272
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.022
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.96
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 22.967
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.41
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.346
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.079
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "7fbebb43c8d4eaeba0c40e44b442367662fe3348fb48506bc930610a39c2f633"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 0,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 154.154,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "profile": 25.761,
+        "sec_metadata": 25.74,
+        "filing_metadata": 25.746,
+        "news": 25.983,
+        "financial_snapshot": 74.917,
+        "ingestion": 0.086,
+        "index_read_build": 0.73,
+        "retrieval": 0.064,
+        "filing_preparation": 1.308,
+        "llm": 352.81000000000006,
+        "rag_2": 25.038,
+        "rag_1": 25.123,
+        "segments": 25.12,
+        "geographies": 25.106,
+        "kpis": 25.12,
+        "revenue_characteristics": 25.913,
+        "rag_0": 26.035,
+        "rag_3": 25.988,
+        "weaknesses": 25.037,
+        "opportunities": 25.02,
+        "strengths": 25.141,
+        "capex": 25.036,
+        "threats": 25.091,
+        "executive_synthesis": 25.754,
+        "report_total": 154.05
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "4997d98aa467487f89b47723a97b8f4a",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 154.12,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 25.009
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.107
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 25.088
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 25.08
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 25.097
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 25.883
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 26.012
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 25.973
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 24.993
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.988
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.095
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 24.273
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.062
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.09
+          }
+        ],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "7fbebb43c8d4eaeba0c40e44b442367662fe3348fb48506bc930610a39c2f633"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 0,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 1.133,
+      "counts": {},
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "sec_metadata": 0.346,
+        "filing_metadata": 0.355,
+        "news": 0.324,
+        "profile": 0.504,
+        "financial_snapshot": 0.501,
+        "report_total": 1.044
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "a543943a853b4eb78c77c163d7c6be46",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 1.11,
+        "calls": [],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 1,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 223.59,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "sec_metadata": 25.578,
+        "filing_metadata": 25.585,
+        "news": 25.587,
+        "profile": 25.666,
+        "financial_snapshot": 75.579,
+        "sec_download": 25.046,
+        "parsing_chunking": 0.33,
+        "ingestion": 0.684,
+        "embedding": 45.393,
+        "index_read_build": 25.828,
+        "retrieval": 0.068,
+        "filing_preparation": 73.37,
+        "llm": 332.88199999999995,
+        "rag_0": 21.43,
+        "rag_2": 21.449,
+        "segments": 21.476,
+        "geographies": 21.463,
+        "rag_1": 25.042,
+        "rag_3": 25.751,
+        "revenue_characteristics": 25.723,
+        "kpis": 25.689,
+        "strengths": 23.747,
+        "opportunities": 24.849,
+        "weaknesses": 25.047,
+        "threats": 24.966,
+        "capex": 22.238,
+        "executive_synthesis": 25.753,
+        "report_total": 223.507
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "f21df45b7962454384d7c1d29ad6cca1",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 223.566,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 25.019
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 20.355
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 21.394
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 21.428
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 21.439
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 21.435
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.018
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 25.734
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 25.692
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 25.661
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 23.68
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.817
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.012
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 24.931
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 21.468
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.089
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "7fbebb43c8d4eaeba0c40e44b442367662fe3348fb48506bc930610a39c2f633"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 1,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 146.312,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "news": 22.265,
+        "sec_metadata": 25.658,
+        "filing_metadata": 25.665,
+        "profile": 25.9,
+        "financial_snapshot": 72.574,
+        "ingestion": 0.092,
+        "index_read_build": 0.158,
+        "retrieval": 0.07700000000000001,
+        "filing_preparation": 0.736,
+        "llm": 348.83199999999994,
+        "rag_0": 25.133,
+        "rag_1": 25.209,
+        "rag_3": 25.238,
+        "kpis": 25.19,
+        "rag_2": 25.351,
+        "segments": 26.119,
+        "revenue_characteristics": 26.108,
+        "geographies": 26.097,
+        "strengths": 25.135,
+        "opportunities": 25.004,
+        "capex": 24.99,
+        "weaknesses": 25.163,
+        "threats": 25.066,
+        "executive_synthesis": 20.811,
+        "report_total": 146.218
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "2a9ae04ab10e477381c0fd6000b4dfc7",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 146.283,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 25.067
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.184
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 25.222
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 25.163
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 25.336
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 26.083
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 26.077
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 26.072
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.057
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.971
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 24.171
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.122
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.034
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 20.185
+          }
+        ],
+        "events": [
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "7fbebb43c8d4eaeba0c40e44b442367662fe3348fb48506bc930610a39c2f633"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 1,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 1.323,
+      "counts": {},
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "profile": 0.525,
+        "sec_metadata": 0.472,
+        "filing_metadata": 0.483,
+        "news": 0.451,
+        "financial_snapshot": 0.583,
+        "report_total": 1.207
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "e23a23c54f8544d8a3478864b9e8ff28",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 1.299,
+        "calls": [],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 2,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 233.586,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "sec_metadata": 25.738,
+        "filing_metadata": 25.747,
+        "profile": 25.807,
+        "news": 25.747,
+        "financial_snapshot": 75.711,
+        "sec_download": 25.1,
+        "parsing_chunking": 0.339,
+        "ingestion": 0.744,
+        "embedding": 50.116,
+        "index_read_build": 26.066,
+        "retrieval": 0.068,
+        "filing_preparation": 79.242,
+        "llm": 354.837,
+        "segments": 25.056,
+        "rag_1": 25.18,
+        "rag_3": 25.203,
+        "revenue_characteristics": 25.209,
+        "geographies": 25.232,
+        "kpis": 26.304,
+        "rag_0": 26.485,
+        "rag_2": 26.461,
+        "strengths": 25.182,
+        "opportunities": 25.101,
+        "capex": 25.141,
+        "threats": 25.213,
+        "weaknesses": 25.333,
+        "executive_synthesis": 26.036,
+        "report_total": 233.49
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "243b66054945475e8b2ca94618652858",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 233.553,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 25.061
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 25.024
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 25.01
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.161
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 25.188
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 25.18
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 25.204
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 26.272
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 26.462
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 26.447
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.099
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 25.06
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 23.995
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.177
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.298
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.194
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "7fbebb43c8d4eaeba0c40e44b442367662fe3348fb48506bc930610a39c2f633"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 2,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 166.389,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "profile": 26.442,
+        "sec_metadata": 26.349,
+        "filing_metadata": 26.363,
+        "news": 26.309,
+        "financial_snapshot": 75.086,
+        "ingestion": 0.18,
+        "index_read_build": 0.317,
+        "retrieval": 0.134,
+        "filing_preparation": 1.354,
+        "llm": 349.75,
+        "rag_0": 23.085,
+        "rag_2": 23.23,
+        "geographies": 23.164,
+        "segments": 23.379,
+        "rag_1": 25.089,
+        "rag_3": 27.352,
+        "revenue_characteristics": 27.359,
+        "kpis": 27.298,
+        "strengths": 25.914,
+        "weaknesses": 26.021,
+        "opportunities": 26.006,
+        "threats": 26.026,
+        "capex": 24.899,
+        "executive_synthesis": 35.972,
+        "report_total": 166.191
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "e9bb4cb1f30242febb71fc2b9f6f6a02",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 166.313,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 22.943
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 23.2
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 23.105
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 23.312
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.046
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 27.296
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 27.292
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 27.246
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.233
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.886
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 25.932
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.908
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 22.366
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 24.144
+          }
+        ],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "7fbebb43c8d4eaeba0c40e44b442367662fe3348fb48506bc930610a39c2f633"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "MSFT",
+      "sample": 2,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 2.479,
+      "counts": {},
+      "output_sha256": "df9f755cbb4daadcacb016a1d0924f3e6d469cc6441969bedd14e3da9ce1da41",
+      "stage_ms": {
+        "profile": 0.757,
+        "financial_snapshot": 0.786,
+        "sec_metadata": 0.779,
+        "filing_metadata": 0.792,
+        "news": 0.742,
+        "report_total": 2.231
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "b9945d2227694e26b08e8b73b9e5b4cf",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 2.413,
+        "calls": [],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 0,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 262.662,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "profile": 23.589,
+        "news": 23.413,
+        "sec_metadata": 26.259,
+        "filing_metadata": 26.279,
+        "financial_snapshot": 73.023,
+        "sec_download": 21.94,
+        "parsing_chunking": 1.048,
+        "ingestion": 2.368,
+        "embedding": 47.233000000000004,
+        "index_read_build": 25.238,
+        "retrieval": 0.384,
+        "filing_preparation": 89.069,
+        "llm": 403.82399999999996,
+        "rag_1": 25.4,
+        "segments": 25.628,
+        "geographies": 25.642,
+        "rag_0": 26.237,
+        "rag_3": 26.164,
+        "revenue_characteristics": 45.569,
+        "kpis": 45.52,
+        "rag_2": 45.853,
+        "opportunities": 22.684,
+        "threats": 22.531,
+        "strengths": 23.264,
+        "weaknesses": 22.959,
+        "capex": 41.273,
+        "executive_synthesis": 26.84,
+        "report_total": 262.347
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "7fe51e9eb0834e70994c76a4066066b2",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 262.558,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 22.003
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 25.059
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.298
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 25.529
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 25.581
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 26.159
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 26.128
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 45.478
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 45.462
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 45.813
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 22.552
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 22.457
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 23.068
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 22.885
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 21.823
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.374
+          }
+        ],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "1f56df6ab7c73bf2c154c124843dbe8623037cf8b8f9d738efc4e6f1123c81f0"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 0,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 172.122,
+      "counts": {
+        "sec_metadata_checks": 1,
+        "http_calls": 1,
+        "fmp_calls": 4,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "news": 25.109,
+        "sec_metadata": 25.294,
+        "filing_metadata": 25.314,
+        "profile": 25.46,
+        "financial_snapshot": 76.147,
+        "ingestion": 0.265,
+        "index_read_build": 0.42,
+        "retrieval": 0.23099999999999998,
+        "filing_preparation": 2.02,
+        "llm": 343.9280000000001,
+        "rag_2": 22.422,
+        "geographies": 22.554,
+        "segments": 22.976,
+        "rag_0": 24.569,
+        "rag_1": 24.713,
+        "rag_3": 28.515,
+        "revenue_characteristics": 28.432,
+        "kpis": 28.321,
+        "weaknesses": 21.084,
+        "opportunities": 20.946,
+        "threats": 21.815,
+        "strengths": 24.729,
+        "capex": 24.945,
+        "executive_synthesis": 36.055,
+        "report_total": 171.646
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "af8e997b94094175904c44e82d9dc602",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 171.976,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 22.259
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 22.443
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 22.861
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 24.457
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 24.655
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 28.462
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 28.349
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 28.241
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 20.883
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 20.795
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 21.655
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 24.489
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 20.828
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 29.552
+          }
+        ],
+        "events": [
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "1f56df6ab7c73bf2c154c124843dbe8623037cf8b8f9d738efc4e6f1123c81f0"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 0,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 3.12,
+      "counts": {},
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "news": 0.647,
+        "sec_metadata": 0.803,
+        "filing_metadata": 0.818,
+        "profile": 0.948,
+        "financial_snapshot": 0.944,
+        "report_total": 2.726
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "0c2ccd3c8f4643309ffe5863ec5ab81d",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 3.032,
+        "calls": [],
+        "events": [
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 1,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 237.644,
+      "counts": {
+        "sec_metadata_checks": 1,
+        "fmp_calls": 4,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "sec_metadata": 25.022,
+        "filing_metadata": 25.052,
+        "profile": 25.267,
+        "news": 25.082,
+        "financial_snapshot": 68.875,
+        "sec_download": 23.799,
+        "parsing_chunking": 1.34,
+        "ingestion": 3.22,
+        "embedding": 48.090999999999994,
+        "index_read_build": 29.572,
+        "retrieval": 0.19999999999999998,
+        "filing_preparation": 86.855,
+        "llm": 340.062,
+        "rag_2": 20.35,
+        "segments": 20.376,
+        "rag_0": 25.106,
+        "rag_3": 24.985,
+        "revenue_characteristics": 24.955,
+        "rag_1": 26.508,
+        "kpis": 26.139,
+        "geographies": 26.242,
+        "opportunities": 20.543,
+        "strengths": 25.172,
+        "weaknesses": 25.082,
+        "threats": 25.076,
+        "capex": 26.451,
+        "executive_synthesis": 25.922,
+        "report_total": 237.266
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "661ccc53936b46e7bd010feb70ab55f7",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 237.57,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 24.227
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 23.718
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 20.265
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 20.287
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 25.033
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 24.945
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 24.872
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 26.46
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 26.059
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 26.177
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 20.48
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.105
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.034
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.021
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 25.106
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.096
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "1f56df6ab7c73bf2c154c124843dbe8623037cf8b8f9d738efc4e6f1123c81f0"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 1,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 158.62,
+      "counts": {
+        "fmp_calls": 4,
+        "http_calls": 1,
+        "sec_metadata_checks": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "profile": 26.141,
+        "news": 26.076,
+        "sec_metadata": 26.138,
+        "filing_metadata": 26.147,
+        "financial_snapshot": 76.76,
+        "ingestion": 0.107,
+        "index_read_build": 0.192,
+        "retrieval": 0.09599999999999999,
+        "filing_preparation": 0.854,
+        "llm": 344.467,
+        "rag_1": 22.283,
+        "rag_3": 22.299,
+        "revenue_characteristics": 22.28,
+        "kpis": 22.248,
+        "rag_0": 25.067,
+        "rag_2": 26.839,
+        "segments": 26.821,
+        "geographies": 26.756,
+        "strengths": 25.063,
+        "weaknesses": 25.024,
+        "opportunities": 24.987,
+        "threats": 24.947,
+        "capex": 26.919,
+        "executive_synthesis": 26.24,
+        "report_total": 158.474
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "d02c1df5b32d4c4ea2a79c4998453f99",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 158.567,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 22.244
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 22.278
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 22.243
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 22.218
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 25.028
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 26.816
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 26.775
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 26.712
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.018
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 24.986
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.95
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 24.913
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 25.053
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.162
+          }
+        ],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "1f56df6ab7c73bf2c154c124843dbe8623037cf8b8f9d738efc4e6f1123c81f0"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 1,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 2.032,
+      "counts": {},
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "financial_snapshot": 0.676,
+        "sec_metadata": 0.686,
+        "filing_metadata": 0.698,
+        "news": 0.68,
+        "profile": 0.869,
+        "report_total": 1.873
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "781b4679efe54ed985afa2328f2ed037",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 1.978,
+        "calls": [],
+        "events": [
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 2,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 237.326,
+      "counts": {
+        "sec_metadata_checks": 1,
+        "fmp_calls": 4,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "sec_metadata": 26.096,
+        "filing_metadata": 26.109,
+        "profile": 26.387,
+        "news": 26.47,
+        "financial_snapshot": 75.054,
+        "sec_download": 23.946,
+        "parsing_chunking": 0.904,
+        "ingestion": 1.913,
+        "embedding": 50.183,
+        "index_read_build": 27.13,
+        "retrieval": 0.14799999999999996,
+        "filing_preparation": 84.271,
+        "llm": 305.7,
+        "rag_0": 20.465,
+        "rag_1": 20.615,
+        "rag_3": 20.636,
+        "segments": 20.696,
+        "revenue_characteristics": 20.721,
+        "rag_2": 22.288,
+        "geographies": 25.126,
+        "kpis": 25.124,
+        "strengths": 21.003,
+        "weaknesses": 20.891,
+        "opportunities": 20.889,
+        "threats": 20.846,
+        "capex": 26.753,
+        "executive_synthesis": 23.812,
+        "report_total": 237.086
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "78e87c832edb41818d303caff88423f9",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 237.235,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 25.079
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 25.051
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 20.364
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 20.577
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 20.612
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 20.629
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 20.66
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 22.258
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 25.045
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 25.041
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 20.839
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 20.834
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 20.823
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 20.793
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 25.195
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 21.804
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "1f56df6ab7c73bf2c154c124843dbe8623037cf8b8f9d738efc4e6f1123c81f0"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 2,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 171.418,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "sec_metadata": 25.329,
+        "filing_metadata": 25.366,
+        "news": 25.33,
+        "profile": 25.646,
+        "financial_snapshot": 77.859,
+        "ingestion": 0.306,
+        "index_read_build": 0.604,
+        "retrieval": 0.28200000000000003,
+        "filing_preparation": 2.593,
+        "llm": 345.30100000000004,
+        "rag_2": 23.215,
+        "rag_0": 23.838,
+        "rag_1": 24.142,
+        "rag_3": 24.22,
+        "segments": 25.154,
+        "geographies": 27.211,
+        "revenue_characteristics": 27.382,
+        "kpis": 27.285,
+        "weaknesses": 22.184,
+        "strengths": 24.174,
+        "threats": 23.228,
+        "opportunities": 23.506,
+        "capex": 27.726,
+        "executive_synthesis": 29.301,
+        "report_total": 171.031
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "9135921828a44aa294850e75bc02782c",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 171.293,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 23.119
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 23.558
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 24.071
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 24.124
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 25.04
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 27.118
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 27.286
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 27.212
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 21.937
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 24.034
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 23.138
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 23.407
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 25.353
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.417
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "1f56df6ab7c73bf2c154c124843dbe8623037cf8b8f9d738efc4e6f1123c81f0"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "AAPL",
+      "sample": 2,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 4.439,
+      "counts": {},
+      "output_sha256": "7dccfbf68a7381291cb36b09faee3883ceef70fb132b3ec809005adf481e7206",
+      "stage_ms": {
+        "profile": 1.525,
+        "sec_metadata": 1.489,
+        "filing_metadata": 1.512,
+        "news": 1.457,
+        "financial_snapshot": 1.655,
+        "report_total": 4.009
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "90013311e6304b2f858099decf4f91d7",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 4.348,
+        "calls": [],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 0,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 252.858,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "profile": 28.045,
+        "news": 27.966,
+        "sec_metadata": 28.084,
+        "filing_metadata": 28.113,
+        "financial_snapshot": 77.826,
+        "sec_download": 22.018,
+        "parsing_chunking": 1.149,
+        "ingestion": 3.094,
+        "embedding": 47.88,
+        "index_read_build": 29.42,
+        "retrieval": 0.436,
+        "filing_preparation": 89.849,
+        "llm": 355.765,
+        "rag_1": 25.151,
+        "rag_0": 25.363,
+        "rag_3": 25.315,
+        "rag_2": 25.424,
+        "revenue_characteristics": 25.366,
+        "geographies": 26.652,
+        "kpis": 26.628,
+        "segments": 26.841,
+        "weaknesses": 25.061,
+        "opportunities": 25.034,
+        "strengths": 25.276,
+        "capex": 25.075,
+        "threats": 25.183,
+        "executive_synthesis": 26.753,
+        "report_total": 252.458
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "371003621eb647f6b1e9a4ad45b94df0",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 252.739,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 23.941
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 23.772
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 25.084
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 25.31
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 25.287
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 25.396
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 25.306
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 26.585
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 26.571
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 26.775
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 24.986
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.974
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.186
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 23.692
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.131
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 25.34
+          }
+        ],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "66b709f71f5d6c37c8ba2abb8c85a2be0a4cd0ce58000eabe63761f4dbf24534"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 0,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 162.52,
+      "counts": {
+        "http_calls": 1,
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "news": 25.553,
+        "sec_metadata": 25.731,
+        "filing_metadata": 25.752,
+        "profile": 27.979,
+        "financial_snapshot": 74.426,
+        "ingestion": 0.394,
+        "index_read_build": 0.723,
+        "retrieval": 0.32200000000000006,
+        "filing_preparation": 2.885,
+        "llm": 343.31199999999995,
+        "rag_2": 21.25,
+        "rag_1": 21.823,
+        "rag_0": 25.076,
+        "rag_3": 24.791,
+        "segments": 25.053,
+        "revenue_characteristics": 28.773,
+        "geographies": 28.624,
+        "kpis": 28.596,
+        "opportunities": 20.922,
+        "strengths": 25.228,
+        "weaknesses": 25.081,
+        "threats": 24.174,
+        "capex": 26.825,
+        "executive_synthesis": 24.928,
+        "report_total": 161.957
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "9037cba5ecb84e4289da4837baa4f707",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 162.309,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 21.154
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 21.491
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 24.905
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 24.729
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 24.898
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 28.547
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 28.539
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 28.51
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 20.736
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.084
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 24.981
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 23.978
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 22.952
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 22.523
+          }
+        ],
+        "events": [
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "66b709f71f5d6c37c8ba2abb8c85a2be0a4cd0ce58000eabe63761f4dbf24534"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 0,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 3.831,
+      "counts": {},
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "profile": 1.271,
+        "financial_snapshot": 1.16,
+        "sec_metadata": 1.131,
+        "filing_metadata": 1.154,
+        "news": 1.137,
+        "report_total": 3.346
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "51c293e2835548cb923124c3b6faa292",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 3.738,
+        "calls": [],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 1,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 235.15,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "sec_metadata": 28.813,
+        "filing_metadata": 28.852,
+        "news": 28.462,
+        "profile": 29.168,
+        "financial_snapshot": 71.835,
+        "sec_download": 24.331,
+        "parsing_chunking": 1.119,
+        "ingestion": 2.923,
+        "embedding": 43.317,
+        "index_read_build": 24.897,
+        "retrieval": 0.16699999999999998,
+        "filing_preparation": 78.732,
+        "llm": 354.75199999999995,
+        "rag_2": 25.083,
+        "revenue_characteristics": 25.103,
+        "kpis": 25.103,
+        "rag_3": 25.346,
+        "rag_0": 25.522,
+        "rag_1": 26.894,
+        "segments": 26.856,
+        "geographies": 26.786,
+        "opportunities": 25.053,
+        "strengths": 25.344,
+        "weaknesses": 25.293,
+        "threats": 25.178,
+        "capex": 25.355,
+        "executive_synthesis": 25.941,
+        "report_total": 234.72
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "41a4394f24d343f3a0f0496e9c22ec7f",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 234.999,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 22.201
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 21.039
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 25.028
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 25.052
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 25.058
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 25.323
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 25.482
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 26.863
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 26.8
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 26.742
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.941
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.256
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.228
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 25.11
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 23.833
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 23.826
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "66b709f71f5d6c37c8ba2abb8c85a2be0a4cd0ce58000eabe63761f4dbf24534"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 1,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 166.484,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "sec_metadata": 25.989,
+        "filing_metadata": 26.041,
+        "news": 27.508,
+        "profile": 27.815,
+        "financial_snapshot": 75.908,
+        "ingestion": 0.28,
+        "index_read_build": 0.44,
+        "retrieval": 0.195,
+        "filing_preparation": 2.119,
+        "llm": 342.429,
+        "rag_3": 20.367,
+        "rag_0": 20.788,
+        "rag_2": 20.737,
+        "rag_1": 25.01,
+        "segments": 25.166,
+        "revenue_characteristics": 28.624,
+        "kpis": 28.523,
+        "geographies": 28.642,
+        "strengths": 25.266,
+        "weaknesses": 25.207,
+        "opportunities": 25.175,
+        "threats": 22.724,
+        "capex": 28.884,
+        "executive_synthesis": 25.593,
+        "report_total": 165.929
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "80caf4fe1a8c448fa4aeab0c6740cc4f",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 166.35,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 20.278
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 20.703
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 20.69
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 24.945
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 25.067
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 28.525
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 28.452
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 28.577
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 25.109
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 25.123
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 25.088
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 22.577
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 25.195
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 21.812
+          }
+        ],
+        "events": [
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "66b709f71f5d6c37c8ba2abb8c85a2be0a4cd0ce58000eabe63761f4dbf24534"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 1,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 4.549,
+      "counts": {},
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "financial_snapshot": 1.401,
+        "profile": 1.608,
+        "news": 1.349,
+        "sec_metadata": 1.536,
+        "filing_metadata": 1.562,
+        "report_total": 4.069
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "f5907338ee6b47d4bebcda9e65f845a8",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 4.465,
+        "calls": [],
+        "events": [
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 2,
+      "scenario": "cold_ingestion",
+      "elapsed_ms": 253.188,
+      "counts": {
+        "sec_metadata_checks": 1,
+        "fmp_calls": 4,
+        "http_calls": 2,
+        "embedding_requests": 2,
+        "embedded_texts": 8,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "news": 27.576,
+        "profile": 27.89,
+        "sec_metadata": 27.814,
+        "filing_metadata": 27.836,
+        "financial_snapshot": 78.515,
+        "sec_download": 21.186,
+        "parsing_chunking": 1.229,
+        "ingestion": 3.096,
+        "embedding": 47.08,
+        "index_read_build": 30.56,
+        "retrieval": 0.277,
+        "filing_preparation": 85.887,
+        "llm": 337.2249999999999,
+        "revenue_characteristics": 21.326,
+        "rag_1": 21.852,
+        "rag_3": 21.943,
+        "kpis": 21.843,
+        "rag_0": 24.112,
+        "rag_2": 27.508,
+        "segments": 27.504,
+        "geographies": 27.397,
+        "strengths": 22.075,
+        "weaknesses": 24.472,
+        "opportunities": 24.379,
+        "threats": 24.288,
+        "capex": 28.905,
+        "executive_synthesis": 28.027,
+        "report_total": 252.816
+      },
+      "synthetic_input_tokens": 14800,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "4f77e09f50ab4643adf45a2a6e8e2925",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 253.062,
+        "calls": [
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "index_read_build",
+            "elapsed_ms": 25.151
+          },
+          {
+            "model": "text-embedding-3-small",
+            "input_tokens": 400,
+            "cached_input_tokens": 0,
+            "output_tokens": 0,
+            "usage_status": "provider",
+            "estimated_cost_usd": 8e-06,
+            "stage": "filing_preparation",
+            "elapsed_ms": 21.792
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 21.198
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 21.78
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 21.893
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 21.766
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 24.022
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 27.459
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 27.419
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 27.334
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 21.907
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 24.336
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.272
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 24.185
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 25.251
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 24.131
+          }
+        ],
+        "events": [
+          {
+            "stage": "news_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "miss"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "miss"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "miss"
+          },
+          {
+            "stage": "index",
+            "cache": "miss",
+            "index_id": "66b709f71f5d6c37c8ba2abb8c85a2be0a4cd0ce58000eabe63761f4dbf24534"
+          },
+          {
+            "stage": "report",
+            "cache": "miss"
+          }
+        ],
+        "estimated_cost_usd": 0.002956,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.002956,
+        "tool_calls": 2,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 2,
+      "scenario": "warm_index_report_miss",
+      "elapsed_ms": 151.764,
+      "counts": {
+        "fmp_calls": 4,
+        "sec_metadata_checks": 1,
+        "http_calls": 1,
+        "llm_calls": 14,
+        "executive_calls": 1
+      },
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "profile": 27.443,
+        "sec_metadata": 27.485,
+        "filing_metadata": 27.512,
+        "news": 27.478,
+        "financial_snapshot": 72.462,
+        "ingestion": 0.382,
+        "index_read_build": 0.719,
+        "retrieval": 0.307,
+        "filing_preparation": 3.133,
+        "llm": 320.681,
+        "rag_0": 21.252,
+        "rag_2": 21.465,
+        "revenue_characteristics": 21.416,
+        "segments": 21.966,
+        "kpis": 21.978,
+        "rag_3": 26.256,
+        "geographies": 26.048,
+        "rag_1": 26.538,
+        "strengths": 20.397,
+        "threats": 21.963,
+        "weaknesses": 24.529,
+        "opportunities": 24.381,
+        "capex": 27.146,
+        "executive_synthesis": 21.587,
+        "report_total": 151.269
+      },
+      "synthetic_input_tokens": 14000,
+      "synthetic_output_tokens": 1400,
+      "telemetry": {
+        "request_id": "3284f2222aec43e981346a4f114baf2c",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 151.679,
+        "calls": [
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_0",
+            "elapsed_ms": 21.102
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_2",
+            "elapsed_ms": 21.393
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "revenue_characteristics",
+            "elapsed_ms": 21.299
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "segments",
+            "elapsed_ms": 21.8
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "kpis",
+            "elapsed_ms": 21.88
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_3",
+            "elapsed_ms": 26.183
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "geographies",
+            "elapsed_ms": 25.969
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "rag_1",
+            "elapsed_ms": 26.475
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "strengths",
+            "elapsed_ms": 20.226
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "threats",
+            "elapsed_ms": 21.774
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "weaknesses",
+            "elapsed_ms": 24.42
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "opportunities",
+            "elapsed_ms": 24.271
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "capex",
+            "elapsed_ms": 23.312
+          },
+          {
+            "model": "gpt-4o-mini",
+            "input_tokens": 1000,
+            "cached_input_tokens": 0,
+            "output_tokens": 100,
+            "usage_status": "provider",
+            "estimated_cost_usd": 0.00021,
+            "stage": "executive_synthesis",
+            "elapsed_ms": 20.324
+          }
+        ],
+        "events": [
+          {
+            "stage": "profile_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "refresh"
+          },
+          {
+            "stage": "news_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "refresh"
+          },
+          {
+            "stage": "filing_raw",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_parsed",
+            "cache": "hit"
+          },
+          {
+            "stage": "index",
+            "cache": "hit",
+            "index_id": "66b709f71f5d6c37c8ba2abb8c85a2be0a4cd0ce58000eabe63761f4dbf24534"
+          },
+          {
+            "stage": "report",
+            "cache": "refresh"
+          }
+        ],
+        "estimated_cost_usd": 0.00294,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.00294,
+        "tool_calls": 1,
+        "limits": {}
+      },
+      "status": "complete"
+    },
+    {
+      "ticker": "NVDA",
+      "sample": 2,
+      "scenario": "full_report_hit",
+      "elapsed_ms": 1.781,
+      "counts": {},
+      "output_sha256": "f16af60d571776f6b7b9f7928b18caa74313b3cbc03bc5b2fcd6a80681a9a57d",
+      "stage_ms": {
+        "news": 0.49,
+        "sec_metadata": 0.596,
+        "filing_metadata": 0.606,
+        "profile": 0.705,
+        "financial_snapshot": 0.709,
+        "report_total": 1.61
+      },
+      "synthetic_input_tokens": 0,
+      "synthetic_output_tokens": 0,
+      "telemetry": {
+        "request_id": "26cde5c579e44ca990dd13c3460bca2a",
+        "pricing_version": "official-standard-2026-12-30",
+        "elapsed_ms": 1.737,
+        "calls": [],
+        "events": [
+          {
+            "stage": "news_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "filing_metadata",
+            "cache": "hit"
+          },
+          {
+            "stage": "profile_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "financial_v2",
+            "cache": "hit"
+          },
+          {
+            "stage": "report",
+            "cache": "hit"
+          }
+        ],
+        "estimated_cost_usd": 0,
+        "usage_complete": true,
+        "reserved_cost_usd": 0.0,
+        "tool_calls": 0,
+        "limits": {}
+      },
+      "status": "complete"
+    }
+  ],
+  "median_ms": {
+    "cold_ingestion": 237.326,
+    "warm_index_report_miss": 162.52,
+    "full_report_hit": 2.479
+  }
+}
