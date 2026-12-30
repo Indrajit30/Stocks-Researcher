@@ -29,8 +29,14 @@ def embed_questions(questions):
 
 def retrieve_evidence(index, meta, query_embedding, source_url):
     retrieved = search_index(index, meta, query_embedding, top_k=6)
+    by_id = {chunk['chunk_id']: chunk for chunk in meta}
+    retrieved = [{**row, 'evidence_id': by_id[row['chunk_id']].get('evidence_id'),
+                  'metadata': by_id[row['chunk_id']].get('metadata', {})} for row in retrieved]
     citations = [{'chunk_id': r['chunk_id'], 'section': r['section'], 'score': r['score'],
-                  'source_url': source_url} for r in retrieved]
+                  'source_url': source_url, 'evidence_id': r.get('evidence_id'),
+                  'accession_number': r['metadata'].get('accession_number'),
+                  'filing_date': r['metadata'].get('filing_date'),
+                  'period_end': r['metadata'].get('report_date')} for r in retrieved]
     return retrieved, citations
 
 

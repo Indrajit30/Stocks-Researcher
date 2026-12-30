@@ -2,48 +2,102 @@ import requests
 from datetime import date, timedelta
 from typing import Any, Dict, List
 import os
+import re
+from datetime import datetime, timezone
+from difflib import SequenceMatcher
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 from backend.services.http_client import get
 
 
-def is_relevant_to_ticker(article: Dict[str, Any], ticker: str, company_name: str = "") -> bool:
-    """
-    Filter out articles that aren't actually about the company.
-    """
-    ticker_upper = ticker.upper()
-    title = (article.get('title') or '').upper()
-    text = (article.get('text') or '').upper()
-    
-    # Check if ticker appears with $ symbol or in parentheses
-    if f"${ticker_upper}" in title or f"({ticker_upper})" in title:
-        return True
-    
-    # Check if ticker appears as standalone word in title
-    if f" {ticker_upper} " in f" {title} ":
-        return True
-    
-    # Check if company name is in title
-    if company_name and company_name.upper() in title:
-        return True
-    
-    # Exclude obvious noise
-    noise_keywords = [
-        'SHOW HN:', 'ASK HN:', 'GITHUB.COM',
-        'SIGN UP', 'BONUS', 'REFERRAL', 'PROMO',
-        'OZBARGAIN', 'WEBULL'
-    ]
-    
-    if any(keyword in title for keyword in noise_keywords):
+COMPANY_ALIASES = {
+    'MSFT': ('Microsoft',), 'AAPL': ('Apple',), 'GOOG': ('Alphabet', 'Google'),
+    'GOOGL': ('Alphabet', 'Google'), 'AMZN': ('Amazon',), 'TSLA': ('Tesla',),
+    'NVDA': ('Nvidia',), 'META': ('Meta Platforms', 'Facebook'), 'NFLX': ('Netflix',),
+    'CAT': ('Caterpillar',),
+}
+BUSINESS_TERMS = {'shares', 'stock', 'earnings', 'revenue', 'profit', 'quarter', 'dividend',
+                  'investor', 'acquisition', 'regulation', 'cybersecurity', 'breach', 'antitrust',
+                  'iphone', 'ipad', 'azure', 'aws', 'chip', 'chips', 'gpu', 'cloud', 'buyback', 'ceo'}
+
+
+def resolve_aliases(ticker, company_name=''):
+    from backend.services.cache import load_cache, versioned_key
+    names = list(COMPANY_ALIASES.get(ticker.upper(), ()))
+    if not company_name:
+        cached = load_cache(versioned_key('profile_v2', {'ticker': ticker.upper()}), ttl_seconds=86400)
+        company_name = (cached or {}).get('value', {}).get('name', '')
+    if company_name and company_name.upper() != ticker.upper():
+        names.append(company_name)
+        short = re.sub(r'[, .]*(?:incorporated|corporation|inc|corp|ltd|plc)[., ]*$', '', company_name, flags=re.I).strip()
+        if len(short) >= 4:
+            names.append(short)
+    return list(dict.fromkeys(names))
+
+
+def is_relevant_to_ticker(article, ticker, company_name=''):
+    ticker = ticker.upper()
+    title = article.get('title') or ''
+    text = title + ' ' + (article.get('text') or '')[:500]
+    if any(term in title.upper() for term in ('SHOW HN:', 'ASK HN:', 'REFERRAL', 'PROMO CODE', 'OZBARGAIN')):
         return False
-    
-    # If ticker or company not in title, check first part of description
-    text_start = text[:300]
-    if f"${ticker_upper}" in text_start or f"({ticker_upper})" in text_start:
+    if re.search(r'\$' + re.escape(ticker) + r'\b|\(' + re.escape(ticker) + r'\)', text):
         return True
-    
-    if company_name and company_name.upper() in text_start:
+    business = bool(set(re.findall(r'[a-z]+', text.casefold())) & BUSINESS_TERMS)
+    # Short/common symbols (A, IT, CAT, ALL, ONE) require explicit ticker syntax
+    # or a resolved company name rather than ordinary-language token matches.
+    if len(ticker) >= 3 and ticker not in {'CAT', 'ALL', 'ONE', 'FOR', 'NOW'} and business and re.search(r'(?<![A-Za-z0-9])' + re.escape(ticker) + r'(?![A-Za-z0-9])', title):
         return True
-    
+    for name in resolve_aliases(ticker, company_name):
+        if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', text, re.I):
+            # Entity-only matching for common nouns needs a financial/product cue.
+            if name.casefold() not in {'apple', 'amazon', 'alphabet', 'meta'} or business:
+                return True
     return False
+
+
+def canonical_news_url(url):
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+            return None
+        query = sorted((key, value) for key, value in parse_qsl(parsed.query) if not key.casefold().startswith('utm_') and key not in {'fbclid', 'gclid'})
+        return urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip('/') or '/', urlencode(query), ''))
+    except (ValueError, TypeError):
+        return None
+
+
+def filter_news(articles, ticker, *, days=7, limit=30, company_name='', now=None):
+    if not 1 <= days <= 30 or not 1 <= limit <= 100:
+        raise ValueError('Invalid news bounds')
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError('News time must be timezone aware')
+    candidates = []
+    for article in articles:
+        try:
+            title = (article.get('title') or '').strip()
+            publisher = (article.get('site') or '').strip()
+            published = datetime.fromisoformat(article['publishedDate'].replace('Z', '+00:00'))
+            url = canonical_news_url(article.get('url'))
+            if published.tzinfo is None or not now - timedelta(days=days) <= published <= now or not url or not title or not publisher:
+                continue
+            if not is_relevant_to_ticker(article, ticker, company_name):
+                continue
+            candidates.append({**article, 'title': title[:500], 'url': url, 'site': publisher[:200],
+                               'publishedDate': published.astimezone(timezone.utc).isoformat(), 'relevance': 'entity_rule_match',
+                               'content_type': 'reported_news'})
+        except (KeyError, ValueError, TypeError, AttributeError):
+            continue
+    candidates.sort(key=lambda article: article['publishedDate'], reverse=True)
+    out, urls, headlines = [], set(), []
+    for article in candidates:
+        headline = ' '.join(re.findall(r'\w+', article['title'].casefold()))
+        if article['url'] in urls or any(SequenceMatcher(None, headline, old).ratio() >= 0.92 for old in headlines):
+            continue
+        urls.add(article['url']); headlines.append(headline); out.append(article)
+        if len(out) == limit:
+            break
+    return out
 
 
 def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str, Any]]:
@@ -120,15 +174,10 @@ def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str
                 "symbol": ticker.upper(),
             }
             
-            # Apply relevance filter
-            if is_relevant_to_ticker(normalized_article, ticker, company_name):
-                out.append(normalized_article)
+            out.append(normalized_article)
             
-            # Stop once we have enough
-            if len(out) >= limit:
-                break
         
-        return out
+        return filter_news(out, ticker, days=days, limit=limit)
     
     except requests.exceptions.RequestException as e:
         raise RuntimeError('News provider unavailable') from None
@@ -168,12 +217,12 @@ def get_stock_news_finnhub(ticker: str, days: int = 7, limit: int = 30) -> List[
             return []
         
         out: List[Dict[str, Any]] = []
-        for article in data[:limit]:
+        for article in data[:100]:
             # Convert Unix timestamp to ISO format
             pub_date = None
             if article.get("datetime"):
                 from datetime import datetime
-                pub_date = datetime.fromtimestamp(article["datetime"]).isoformat() + "Z"
+                pub_date = datetime.fromtimestamp(article["datetime"], tz=timezone.utc).isoformat()
             
             out.append({
                 "ticker": ticker.upper(),
@@ -186,7 +235,7 @@ def get_stock_news_finnhub(ticker: str, days: int = 7, limit: int = 30) -> List[
                 "symbol": ticker.upper(),
             })
         
-        return out
+        return filter_news(out, ticker, days=days, limit=limit)
     
     except requests.exceptions.RequestException as e:
         raise RuntimeError('News provider unavailable') from None
@@ -221,4 +270,4 @@ def get_stock_news_combined(ticker: str, days: int = 7, limit: int = 30) -> List
     # Sort by date
     unique_articles.sort(key=lambda x: x.get("publishedDate") or "", reverse=True)
     
-    return unique_articles[:limit]
+    return filter_news(unique_articles, ticker, days=days, limit=limit)

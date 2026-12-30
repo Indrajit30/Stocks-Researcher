@@ -2,12 +2,17 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Any, Dict, List, Optional
+from backend.schemas.evidence import Evidence
 
 class Citation(BaseModel):
     chunk_id: str
     section: str
     source_url: str
     score: Optional[float] = None
+    evidence_id: Optional[str] = None
+    accession_number: Optional[str] = None
+    filing_date: Optional[str] = None
+    period_end: Optional[str] = None
 
 class ReportSection(BaseModel):
     title: str
@@ -113,5 +118,7 @@ class EquityReport(BaseModel):
     request_id: Optional[str] = None
     report_id: Optional[str] = None
     cache_status: Optional[str] = None
+    evidence: List[Evidence] = Field(default_factory=list)
+    retrieval: Optional[Dict[str, Any]] = None
 
 EquityReport.model_rebuild()

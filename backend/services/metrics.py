@@ -19,17 +19,21 @@ def revenue_cagr(series: List[SeriesPoint], max_years: int = 10) -> Optional[Tup
 
     Returns None if fewer than 2 valid points exist.
     """
-    if not series or len(series) < 2:
+    if not series or len(series) < 2 or max_years < 1:
         return None
 
     # sort by year
-    s = sorted(series, key=lambda x: x.year)
-
-    # usable years = min(max_years, available span)
-    years_available = len(s) - 1
-    years_used = min(max_years, years_available)
-
-    start = s[-(years_used + 1)].value
+    by_year = {}
+    for point in series:
+        if not math.isfinite(point.value) or point.year in by_year and by_year[point.year].value != point.value:
+            return None
+        by_year[point.year] = point
+    s = sorted(by_year.values(), key=lambda x: x.year)
+    s = [point for point in s if point.year >= s[-1].year - max_years]
+    if len(s) < 2:
+        return None
+    years_used = s[-1].year - s[0].year
+    start = s[0].value
     end = s[-1].value
 
     if start <= 0 or end <= 0:
@@ -39,12 +43,12 @@ def revenue_cagr(series: List[SeriesPoint], max_years: int = 10) -> Optional[Tup
     return cagr, years_used
 
 def operating_margin(operating_income: float, revenue: float) -> Optional[float]:
-    if revenue == 0:
+    if revenue <= 0 or not all(math.isfinite(value) for value in (operating_income, revenue)):
         return None
     return operating_income / revenue
 
 def net_debt_to_ebitda(total_debt: float, cash_and_equiv: float, ebitda: float) -> Optional[float]:
-    if ebitda == 0:
+    if ebitda <= 0 or not all(math.isfinite(value) for value in (total_debt, cash_and_equiv, ebitda)):
         return None
     net_debt = total_debt - cash_and_equiv
     return net_debt / ebitda

@@ -39,6 +39,8 @@ from backend.services.llm import LLMClient
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Stock Intelligence API", version="0.3.0")
+from backend.phase2_routes import router as phase2_router
+app.include_router(phase2_router)
 
 app.add_middleware(
     CORSMiddleware,

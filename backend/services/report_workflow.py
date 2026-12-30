@@ -20,6 +20,8 @@ from backend.services.quality import section_quality
 from backend.services.rag_pack import bullets_from_answer
 from backend.services.telemetry import BudgetExceeded, Trace, current_trace, emit, timed
 from backend.services.vector_index import build_or_load_index, index_identity
+from backend.schemas.evidence import FilingFilters
+from backend.services.retrieval import retrieve, local_model_signature
 
 QUESTIONS = [
     'What were the key financial highlights this quarter? Include revenue, operating income, net income, EPS, and cash flow if disclosed.',
@@ -36,7 +38,7 @@ def cached_news(ticker, days=7, limit=30, refresh=False):
     if not 1 <= days <= 30 or not 1 <= limit <= 100:
         raise ValueError('Invalid news window/limit')
     return remember('news_v2', {'ticker': normalize_ticker(ticker), 'days': days, 'limit': limit,
-                              'asof': date.today().isoformat()},
+                              'asof': date.today().isoformat(), 'relevance_version': 'entity-dates-v2'},
                     lambda: get_stock_news(ticker, days=days, limit=limit), ttl=settings.news_ttl, refresh=refresh)
 
 
@@ -99,8 +101,11 @@ def _get_report(ticker, refresh, reindex):
         'dimensions': settings.embedding_dimensions, 'parser': settings.parser_version,
         'chunker': settings.chunk_version, 'prompt': settings.prompt_version, 'schema': settings.schema_version,
         'temperature': 0.2, 'max_output_tokens': settings.max_output_tokens,
+        'retrieval_mode': settings.retrieval_mode, 'rerank': settings.rerank_reports,
+        'reranker': local_model_signature() if settings.rerank_reports else None,
+        'candidates': settings.retrieval_candidates, 'context_bound': settings.retrieval_max_tokens,
         'prompt_hash': digest({name: (Path(__file__).parent / name).read_text() for name in (
-            'business_swot.py', 'capex_financing.py', 'one_pager_summary.py', 'filing_summary_vector.py', 'report_workflow.py')})}
+            'business_swot.py', 'capex_financing.py', 'one_pager_summary.py', 'filing_summary_vector.py', 'report_workflow.py', 'retrieval.py')})}
     key = versioned_key('equity_report_v3', dependencies)
     trace = current_trace.get()
     if trace.cancelled.is_set() or trace.remaining() <= 0:
@@ -134,6 +139,7 @@ def _analyze(ticker, asof, sources, errors, reindex=False):
         metrics = calculate_metrics({})
         errors.append({'step': 'metrics', 'error_type': 'InvalidData', 'message': 'Financial metrics unavailable.'})
     filing, chunks, retrieved, citations = {}, [], [], []
+    ledger, retrieval_warnings = {}, []
     if 'filing_metadata' in sources:
         try:
             with timed('filing_preparation'):
@@ -143,8 +149,31 @@ def _analyze(ticker, asof, sources, errors, reindex=False):
                 index, meta = build_or_load_index(ticker, filing['form'], filing['filing_date'], chunks, force_rebuild=reindex)
                 filing['index_id'] = digest(index_identity(ticker, filing['form'], filing['filing_date'], chunks))
                 vectors = embed_questions(QUESTIONS)
-                for vector in vectors:
-                    evidence, cites = retrieve_evidence(index, meta, vector, filing['url'])
+                for question, vector in zip(QUESTIONS, vectors):
+                    if settings.retrieval_mode == 'hybrid' or settings.rerank_reports:
+                        result = retrieve(index, meta, vector, question,
+                                          FilingFilters(ticker=ticker, as_of=date.fromisoformat(asof), forms=[filing['form']]),
+                                          mode=settings.retrieval_mode, use_reranker=settings.rerank_reports)
+                        evidence = result['evidence']
+                        for row in evidence:
+                            row['index_id'] = filing['index_id']
+                        retrieval_warnings.extend(result['warnings'])
+                        cites = [{'chunk_id': row['chunk_id'], 'section': row['section'], 'source_url': row['source_url'],
+                                  'evidence_id': row['evidence_id'], 'accession_number': row['accession_number'],
+                                  'filing_date': row['filing_date'], 'period_end': row['period_end'],
+                                  'score': row['scores'].get('dense')} for row in evidence]
+                        ledger.update({row['evidence_id']: row for row in evidence})
+                    else:
+                        evidence, cites = retrieve_evidence(index, meta, vector, filing['url'])
+                        for row in evidence:
+                            if row.get('evidence_id'):
+                                md = row['metadata']
+                                ledger[row['evidence_id']] = {'evidence_id': row['evidence_id'], 'chunk_id': row['chunk_id'],
+                                    'ticker': ticker, 'cik': md['cik'], 'accession_number': md['accession_number'],
+                                    'form': filing['form'], 'filing_date': filing['filing_date'], 'period_end': md.get('report_date'),
+                                    'source_url': filing['url'], 'section': row['section'], 'text': row['text'],
+                                    'locator': md['locator'], 'index_id': filing['index_id'], 'retrieval_method': 'dense',
+                                    'scores': {'dense': row['score']}}
                     retrieved.append(evidence)
                     citations.append(cites)
         except Exception as exc:
@@ -173,6 +202,18 @@ def _analyze(ticker, asof, sources, errors, reindex=False):
     news = {'window_days': 7, 'articles': sources.get('news', {}).get('value', [])[:8]}
     capex = results.get('capex', {'capex_investment_bullets': [], 'financing_and_capital_allocation': [],
                                 'missing': ['Financing analysis unavailable.']})
+    cited_ids = {citation['chunk_id'] for block in [*business.values(), *swot.values()]
+                 for citation in block.get('citations', [])}
+    for key in ('capex_investment_bullets', 'financing_and_capital_allocation'):
+        cited_ids.update(citation['chunk_id'] for bullet in capex.get(key, []) for citation in bullet.get('citations', []))
+    for chunk in chunks:
+        if chunk['chunk_id'] in cited_ids and chunk['evidence_id'] not in ledger:
+            md = chunk['metadata']
+            ledger[chunk['evidence_id']] = {'evidence_id': chunk['evidence_id'], 'chunk_id': chunk['chunk_id'],
+                'ticker': ticker, 'cik': md['cik'], 'accession_number': md['accession_number'],
+                'form': md['doc_type'], 'filing_date': md['filing_date'], 'period_end': md.get('report_date'),
+                'source_url': md['url'], 'section': chunk['section'], 'text': chunk['text'], 'locator': md['locator'],
+                'index_id': filing.get('index_id'), 'retrieval_method': 'keyword', 'scores': {}}
     if capex.get('_meta', {}).get('failed'):
         errors.append({'step': 'capex', 'error_type': 'InvalidOutput', 'message': 'Financing analysis unavailable.'})
     summary = None
@@ -194,6 +235,9 @@ def _analyze(ticker, asof, sources, errors, reindex=False):
             'filing': {**filing, 'source_url': filing.get('url')}, 'sections': sections,
             'section_quality': quality, 'business': business, 'swot': swot, 'news': news,
             'capex_financing': capex, 'one_page_summary': summary,
+            'evidence': list(ledger.values()), 'retrieval': {'mode': settings.retrieval_mode,
+                'actual_methods': sorted({row['retrieval_method'] for row in ledger.values()}),
+                'rerank_requested': settings.rerank_reports, 'warnings': sorted(set(retrieval_warnings))},
             'provenance': {'sec_urls': [filing['url']] if filing else [],
                            'chunk_ids': sorted({c['chunk_id'] for sec in sections for c in sec['citations']})[:25],
                            'form': filing.get('form'), 'filing_date': filing.get('filing_date')},

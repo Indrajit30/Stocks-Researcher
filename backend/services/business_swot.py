@@ -35,6 +35,10 @@ def _ask_from_filing_chunks(
                 "chunk_id": ch["chunk_id"],
                 "section": ch["section"],
                 "source_url": source_url,
+                "evidence_id": ch.get('evidence_id'),
+                "accession_number": ch.get('metadata', {}).get('accession_number'),
+                "filing_date": ch.get('metadata', {}).get('filing_date'),
+                "period_end": ch.get('metadata', {}).get('report_date'),
             }
         )
 
