@@ -16,7 +16,7 @@ from backend.services.telemetry import BudgetExceeded, current_trace
 router = APIRouter()
 
 
-async def bounded_read(request, function, *args):
+async def bounded_read(request, function, *args, on_deadline=None):
     trace = current_trace.get()
     if not admission.acquire(blocking=False):
         raise HTTPException(503, 'Research capacity reached; retry later.')
@@ -35,10 +35,14 @@ async def bounded_read(request, function, *args):
                 raise HTTPException(499, 'Research request cancelled.')
             if trace.remaining() <= 0:
                 trace.cancelled.set(); future.cancel()
+                if on_deadline:
+                    return on_deadline()
                 raise HTTPException(504, 'Research deadline exceeded; no complete result available.')
             await asyncio.wait({result}, timeout=0.05)
         return await result
     except BudgetExceeded:
+        if on_deadline:
+            return on_deadline()
         raise HTTPException(504, 'Research budget exhausted; no complete result available.') from None
     except asyncio.CancelledError:
         trace.cancelled.set(); future.cancel()

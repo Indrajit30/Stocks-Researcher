@@ -104,6 +104,8 @@ def _get_report(ticker, refresh, reindex):
         'retrieval_mode': settings.retrieval_mode, 'rerank': settings.rerank_reports,
         'reranker': local_model_signature() if settings.rerank_reports else None,
         'candidates': settings.retrieval_candidates, 'context_bound': settings.retrieval_max_tokens,
+        'verify_claims': settings.verify_reports,
+        'verification_models': (settings.model_fast, settings.model_balanced) if settings.verify_reports else None,
         'prompt_hash': digest({name: (Path(__file__).parent / name).read_text() for name in (
             'business_swot.py', 'capex_financing.py', 'one_pager_summary.py', 'filing_summary_vector.py', 'report_workflow.py', 'retrieval.py')})}
     key = versioned_key('equity_report_v3', dependencies)
@@ -118,6 +120,11 @@ def _get_report(ticker, refresh, reindex):
         if not errors and cached is not None and (not refresh and not reindex or coalesced):
             return cached, 'hit'
         report = _analyze(ticker, asof, sources, errors, reindex)
+        if settings.verify_reports:
+            from backend.services.report_verification import verify_report
+            report = verify_report(report)
+        else:
+            report['verification'] = {'enabled': False, 'status': 'not_run', 'method': 'legacy_generation'}
         report['generated_at'] = time.time()
         report['report_id'] = digest({'dependencies': dependencies, 'report': report})
         # Immutable snapshots preserve the exact displayed report, including partial status.
@@ -171,6 +178,7 @@ def _analyze(ticker, asof, sources, errors, reindex=False):
                                 ledger[row['evidence_id']] = {'evidence_id': row['evidence_id'], 'chunk_id': row['chunk_id'],
                                     'ticker': ticker, 'cik': md['cik'], 'accession_number': md['accession_number'],
                                     'form': filing['form'], 'filing_date': filing['filing_date'], 'period_end': md.get('report_date'),
+                                    'accepted_at': md.get('accepted_at'),
                                     'source_url': filing['url'], 'section': row['section'], 'text': row['text'],
                                     'locator': md['locator'], 'index_id': filing['index_id'], 'retrieval_method': 'dense',
                                     'scores': {'dense': row['score']}}
@@ -212,6 +220,7 @@ def _analyze(ticker, asof, sources, errors, reindex=False):
             ledger[chunk['evidence_id']] = {'evidence_id': chunk['evidence_id'], 'chunk_id': chunk['chunk_id'],
                 'ticker': ticker, 'cik': md['cik'], 'accession_number': md['accession_number'],
                 'form': md['doc_type'], 'filing_date': md['filing_date'], 'period_end': md.get('report_date'),
+                'accepted_at': md.get('accepted_at'),
                 'source_url': md['url'], 'section': chunk['section'], 'text': chunk['text'], 'locator': md['locator'],
                 'index_id': filing.get('index_id'), 'retrieval_method': 'keyword', 'scores': {}}
     if capex.get('_meta', {}).get('failed'):

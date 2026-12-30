@@ -164,7 +164,7 @@ class FactStore:
             result['prior_disclosures'] = [row.model_dump(mode='json') for row in revised]
             return result
         if candidates or period != 'quarter' or metric == 'eps':
-            return unknown(reason or 'No matching fact, unit or actual period context.')
+            return unknown(reason or 'No matching fact, unit or actual period context.', evidence=candidates)
         # Quarterly cash-flow disclosures commonly supply YTD. Derive only from
         # compatible cumulative contexts, never from fiscal labels or EPS deltas.
         cumulative = [row for row in rows if row.start and 110 < (row.end - row.start).days + 1 <= 400]
@@ -195,13 +195,15 @@ class FactStore:
         if metric == 'debt':
             parts = [self._value(cik, key, request) for key in ('debt_current', 'debt_noncurrent', 'short_term_borrowings')]
             if any(part['value'] is None or Decimal(part['value']) < 0 for part in parts):
-                return unknown('All debt components must be disclosed, same-date, nonnegative values.')
+                return unknown('All debt components must be disclosed, same-date, nonnegative values.',
+                               evidence=[row for part in parts for row in part['evidence']])
             return combine(parts, sum(Decimal(part['value']) for part in parts), request.currency, 'current long-term debt + noncurrent long-term debt + short-term borrowings')
         if metric in ('operating_margin', 'free_cash_flow'):
             names = ('operating_income', 'revenue') if metric == 'operating_margin' else ('operating_cash_flow', 'capex')
             parts = [self._value(cik, name, request) for name in names]
             if not comparable(parts):
-                return unknown('Calculation inputs are missing or have noncomparable dates/units.')
+                return unknown('Calculation inputs are missing or have noncomparable dates/units.',
+                               evidence=[row for part in parts for row in part['evidence']])
             first, second = [Decimal(part['value']) for part in parts]
             if metric == 'operating_margin':
                 if second <= 0:
@@ -278,9 +280,10 @@ def fact_result(fact):
             'method': 'disclosed SEC company fact', 'assumptions': [], 'evidence': [fact.model_dump(mode='json')]}
 
 
-def unknown(reason):
+def unknown(reason, evidence=None):
     return {'status': 'unknown', 'value': None, 'unit': None, 'start': None, 'end': None,
-            'reason': reason, 'evidence': [], 'assumptions': []}
+            'reason': reason, 'evidence': [row.model_dump(mode='json') if isinstance(row, FinancialFact) else row
+                                         for row in evidence or []], 'assumptions': []}
 
 
 def derived(value, unit, start, end, evidence, method, assumptions=None, **extra):

@@ -19,6 +19,9 @@ from unittest.mock import patch
 os.environ.update(FMP_API_KEY='fixture', OPENAI_API_KEY='fixture', NEWS_API_KEY='fixture',
                   SEC_USER_AGENT='Fixture (fixture@example.test)', EMBEDDING_DIMENSIONS='8',
                   OPENAI_MODEL='gpt-4o-mini', EMBEDDING_MODEL='text-embedding-3-small',
+                  MODEL_FAST='gpt-4o-mini', MODEL_BALANCED='gpt-4o-mini', MODEL_STRONG='',
+                  REPORT_VERIFY_CLAIMS='false', RESEARCH_EXACT_CACHE='false',
+                  RESEARCH_LLM_JUDGE='true', RESEARCH_LLM_PLANNER='true', RESEARCH_ENABLED='true',
                   RETRIEVAL_MODE='dense', RERANK_REPORTS='false',
                   PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false')
 

@@ -39,9 +39,10 @@ class Trace:
     reserved_cost: float = 0.0
     tool_calls: int = 0
     prices: dict = field(default_factory=pricing_table)
+    limits: dict = field(default_factory=dict)
 
     def remaining(self):
-        return max(0.0, settings.deadline - (time.monotonic() - self.started))
+        return max(0.0, min(settings.deadline, self.limits.get('timeout_seconds', settings.deadline)) - (time.monotonic() - self.started))
 
     def check(self):
         if self.cancelled.is_set():
@@ -60,9 +61,9 @@ class Trace:
             raise BudgetExceeded('Configure model pricing before paid calls')
         cost = (input_bound * rates['input'] + output_bound * rates['output']) / 1_000_000
         with self.lock:
-            if (self.reserved_calls + 1 > settings.max_calls or
-                    self.reserved_tokens + input_bound + output_bound > settings.max_tokens or
-                    self.reserved_cost + cost > settings.max_cost):
+            if (self.reserved_calls + 1 > min(settings.max_calls, self.limits.get('max_model_calls', settings.max_calls)) or
+                    self.reserved_tokens + input_bound + output_bound > min(settings.max_tokens, self.limits.get('max_tokens', settings.max_tokens)) or
+                    self.reserved_cost + cost > min(settings.max_cost, self.limits.get('max_cost_usd', settings.max_cost))):
                 raise BudgetExceeded('Model-call, token or cost budget exceeded')
             self.reserved_calls += 1
             self.reserved_tokens += input_bound + output_bound
@@ -100,7 +101,8 @@ class Trace:
                     'calls': list(self.calls), 'events': list(self.events),
                     'estimated_cost_usd': round(sum(c['estimated_cost_usd'] or 0 for c in self.calls), 8),
                     'usage_complete': len(self.calls) == self.reserved_calls and all(c['usage_status'] == 'provider' for c in self.calls),
-                    'reserved_cost_usd': round(self.reserved_cost, 8), 'tool_calls': self.tool_calls}
+                    'reserved_cost_usd': round(self.reserved_cost, 8), 'tool_calls': self.tool_calls,
+                    'limits': dict(self.limits)}
 
 
 @contextmanager

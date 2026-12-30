@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from typing import Any, Dict, List
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, time
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 from backend.services.http_client import get
@@ -100,7 +100,7 @@ def filter_news(articles, ticker, *, days=7, limit=30, company_name='', now=None
     return out
 
 
-def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str, Any]]:
+def get_stock_news(ticker: str, days: int = 7, limit: int = 30, as_of=None) -> List[Dict[str, Any]]:
     """
     Fetch stock news using NewsAPI with relevance filtering.
     
@@ -113,7 +113,9 @@ def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str
     if not NEWS_API_KEY:
         raise ValueError('NEWS_API_KEY not set')
     
-    to_dt = date.today()
+    to_dt = as_of or date.today()
+    if not isinstance(to_dt, date) or to_dt > date.today():
+        raise ValueError('Invalid news as-of date')
     from_dt = to_dt - timedelta(days=days)
     
     # Map common tickers to company names for better filtering
@@ -177,7 +179,8 @@ def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str
             out.append(normalized_article)
             
         
-        return filter_news(out, ticker, days=days, limit=limit)
+        cutoff = min(datetime.now(timezone.utc), datetime.combine(to_dt, time.max, timezone.utc))
+        return filter_news(out, ticker, days=days, limit=limit, now=cutoff)
     
     except requests.exceptions.RequestException as e:
         raise RuntimeError('News provider unavailable') from None

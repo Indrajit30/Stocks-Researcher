@@ -654,5 +654,18 @@ def build_equity_pdf(report: Dict[str, Any], include_sources: bool = False) -> b
                         size=9,
                     )
 
+    if report.get('verification', {}).get('enabled'):
+        flow.heading('Claim evidence')
+        flow.wrapped('Qualitative model entailment is a fallible support signal; review the cited sources.', font=FONT_BODY, size=9, lh=11)
+        ledger = {row['evidence_id']: row for row in report.get('evidence', [])}
+        for claim in report.get('claims', []):
+            if claim['status'] != 'supported':
+                continue
+            flow.subheading(claim['claim_id'])
+            flow.wrapped(claim['text'], font=FONT_BODY, size=9, lh=11)
+            for identifier in claim['evidence_ids']:
+                row = ledger.get(identifier)
+                if row:
+                    flow.wrapped(f"{identifier}: {row['source_url']}", font=FONT_BODY, size=8, lh=10)
     c.save()
     return buf.getvalue()

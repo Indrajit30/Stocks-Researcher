@@ -3,6 +3,7 @@ from __future__ import annotations
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Any, Dict, List, Optional
 from backend.schemas.evidence import Evidence
+from backend.schemas.research import VerifiedClaim
 
 class Citation(BaseModel):
     chunk_id: str
@@ -56,6 +57,8 @@ class OnePagerBullet(BaseModel):
     label: str
     text: str
     citations: List[SummaryCitation] = []
+    verification_status: Optional[str] = None
+    claim_id: Optional[str] = None
 
 class OnePageSummary(BaseModel):
     as_of: str
@@ -78,6 +81,8 @@ class CapexFinBullet(BaseModel):
     label: str
     text: str
     citations: List[CapexFinCitation] = []
+    verification_status: Optional[str] = None
+    claim_id: Optional[str] = None
 
 class CapexFinancingSection(BaseModel):
     capex_investment_bullets: List[CapexFinBullet] = []
@@ -120,5 +125,7 @@ class EquityReport(BaseModel):
     cache_status: Optional[str] = None
     evidence: List[Evidence] = Field(default_factory=list)
     retrieval: Optional[Dict[str, Any]] = None
+    verification: Optional[Dict[str, Any]] = None
+    claims: List[VerifiedClaim] = Field(default_factory=list)
 
 EquityReport.model_rebuild()

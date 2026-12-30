@@ -1,13 +1,15 @@
 {
-  "version": "official-standard-2026-12-29",
+  "version": "official-standard-2026-12-30",
   "currency": "USD",
   "unit": "per_million_tokens",
   "sources": [
     "https://developers.openai.com/api/docs/models/gpt-4o-mini",
-    "https://developers.openai.com/api/docs/models/text-embedding-3-small"
+    "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+    "https://developers.openai.com/api/docs/models/gpt-5.2"
   ],
   "models": {
     "gpt-4o-mini": {"input": 0.15, "cached_input": 0.075, "output": 0.60},
-    "text-embedding-3-small": {"input": 0.02, "cached_input": 0.02, "output": 0.0}
+    "text-embedding-3-small": {"input": 0.02, "cached_input": 0.02, "output": 0.0},
+    "gpt-5.2": {"input": 1.75, "cached_input": 0.175, "output": 14.0}
   }
 }

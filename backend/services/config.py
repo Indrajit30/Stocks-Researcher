@@ -40,6 +40,15 @@ class Settings:
     rerank_reports: bool = os.getenv('RERANK_REPORTS', 'false').lower() == 'true'
     history_limit: int = int(os.getenv('FILING_HISTORY_LIMIT', '8'))
     history_archives: int = int(os.getenv('FILING_HISTORY_ARCHIVES', '2'))
+    research_enabled: bool = os.getenv('RESEARCH_ENABLED', 'true').lower() == 'true'
+    research_llm_planner: bool = os.getenv('RESEARCH_LLM_PLANNER', 'true').lower() == 'true'
+    research_judge: bool = os.getenv('RESEARCH_LLM_JUDGE', 'true').lower() == 'true'
+    research_exact_cache: bool = os.getenv('RESEARCH_EXACT_CACHE', 'false').lower() == 'true'
+    verify_reports: bool = os.getenv('REPORT_VERIFY_CLAIMS', 'false').lower() == 'true'
+    model_fast: str = os.getenv('MODEL_FAST', os.getenv('OPENAI_MODEL', 'gpt-4o-mini'))
+    model_balanced: str = os.getenv('MODEL_BALANCED', os.getenv('OPENAI_MODEL', 'gpt-4o-mini'))
+    model_strong: str = os.getenv('MODEL_STRONG', '')
+    research_fanout: int = int(os.getenv('RESEARCH_MAX_FANOUT', str(min(4, int(os.getenv('REPORT_WORKERS', '8'))))))
     prompt_version: str = 'v1'
     schema_version: str = 'phase1-v1'
     parser_version: str = 'tables-sections-v2'
@@ -59,6 +68,8 @@ class Settings:
                 or not 1 <= self.history_limit <= 16 or not 0 <= self.history_archives <= 4
                 or not 1000 <= self.retrieval_max_tokens <= 64000):
             raise ValueError('Invalid retrieval or history limits')
+        if not 1 <= self.research_fanout <= min(8, self.workers):
+            raise ValueError('Invalid research fan-out')
 
 
 settings = Settings()
