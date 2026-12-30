@@ -102,21 +102,25 @@ class Trace:
                     'estimated_cost_usd': round(sum(c['estimated_cost_usd'] or 0 for c in self.calls), 8),
                     'usage_complete': len(self.calls) == self.reserved_calls and all(c['usage_status'] == 'provider' for c in self.calls),
                     'reserved_cost_usd': round(self.reserved_cost, 8), 'tool_calls': self.tool_calls,
-                    'limits': dict(self.limits)}
+                    'limits': dict(self.limits), 'stage_ms': dict(self.timings)}
 
 
 @contextmanager
 def timed(stage):
+    from backend.services.progress import progress
     trace = current_trace.get()
     start = time.monotonic()
     stage_token = active_stage.set(stage) if stage not in ('llm', 'embedding', 'retrieval') else None
     try:
         if trace:
             trace.check()
+        progress(stage, 'running')
         yield
+        progress(stage, 'completed')
     except Exception as exc:
         if trace:
             trace.event(stage, error_type=type(exc).__name__)
+        progress(stage, 'failed', kind='error', error_type=type(exc).__name__)
         raise
     finally:
         if trace:
@@ -129,3 +133,8 @@ def timed(stage):
 def emit(trace):
     if os.getenv('TELEMETRY_LOG', 'true').lower() == 'true':
         logger.info(json.dumps(trace.snapshot(), separators=(',', ':')))
+    from backend.services.telemetry_export import export_trace
+    try:
+        export_trace(trace)
+    except Exception:
+        logger.warning('Optional trace export unavailable; request result is unchanged.')

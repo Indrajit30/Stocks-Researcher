@@ -40,6 +40,8 @@ class State:
             raise ValueError('Invalid research state transition')
         self.stage = stage
         self.stages.append(stage)
+        from backend.services.progress import progress
+        progress(stage, 'running')
 
 
 def resolve_request(request):
@@ -296,6 +298,11 @@ def finalize(request, tools, state, budget, clarifications=None):
     if state.stage != 'finalize':
         state.move('finalize')
     supported = [claim for claim in state.claims if claim.status == 'supported']
+    budget.trace.event('quality', supported=len(supported), unresolved=len(state.claims) - len(supported))
+    from backend.services.progress import progress
+    for claim in supported:
+        progress('verify', 'completed', kind='section', verification='supported',
+                 claim=claim.model_dump(mode='json'))
     tool_errors = any(outcome.status.status != 'complete' for outcome in state.outcomes.values())
     status = ('clarification_required' if clarifications else 'abstained' if not supported else
               'partial' if state.errors or tool_errors or len(supported) != len(state.claims) else 'complete')

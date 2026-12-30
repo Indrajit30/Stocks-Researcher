@@ -11,6 +11,8 @@ import time
 
 from fastapi import FastAPI, Query, Request, HTTPException
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+from backend.services.operations import identity, metrics as operational_metrics, operations, rate_gate, ready
 from backend.services.cache import normalize_ticker, versioned_key
 from backend.services.config import settings
 from backend.services.execution import admission, orchestrators
@@ -38,19 +40,13 @@ from backend.services.llm import LLMClient
 
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Stock Intelligence API", version="0.3.0")
+app = FastAPI(title="Stock Intelligence API", version="0.4.0")
 from backend.phase2_routes import router as phase2_router
 app.include_router(phase2_router)
 from backend.phase3_routes import router as phase3_router
 app.include_router(phase3_router)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+from backend.job_routes import router as job_router
+app.include_router(job_router)
 
 logging.basicConfig(level=logging.INFO)
 
@@ -61,6 +57,19 @@ async def request_telemetry(request: Request, call_next):
     token = current_trace.set(trace)
     start = time.monotonic()
     try:
+        request.state.owner = identity(request) if request.url.path not in ('/health', '/ready') and request.method != 'OPTIONS' else 'probe'
+        # No forwarded-IP trust; a reverse proxy must enforce its own edge limits.
+        principal = request.state.owner if operations.auth_token else (request.client.host if request.client else 'local')
+        rate_gate.check(principal)
+        expensive = (request.method == 'POST' or request.url.path in ('/equity_report', '/report', '/equity_report.pdf', '/filings/latest', '/filings/latest/chunks', '/filings/history', '/news', '/news/summary'))
+        if expensive:
+            rate_gate.check(principal, expensive=True)
+        if request.method == 'POST':
+            length = request.headers.get('content-length')
+            if length is None:
+                raise HTTPException(411, 'Content-Length is required.')
+            if not 0 <= int(length) <= 32768:
+                raise HTTPException(413, 'Request body is too large.')
         # Validate all legacy entry points before their filesystem or provider access.
         if 'ticker' in request.query_params:
             normalize_ticker(request.query_params['ticker'])
@@ -69,6 +78,8 @@ async def request_telemetry(request: Request, call_next):
         if 'limit' in request.query_params and not 1 <= int(request.query_params['limit']) <= 100:
             raise ValueError('Invalid news limit')
         response = await call_next(request)
+    except HTTPException as exc:
+        response = JSONResponse({'detail': exc.detail}, status_code=exc.status_code, headers=exc.headers)
     except ValueError:
         response = JSONResponse({'detail': 'Invalid request parameters.'}, status_code=422)
     except Exception as exc:
@@ -76,10 +87,27 @@ async def request_telemetry(request: Request, call_next):
         response = JSONResponse({'detail': 'Request failed; retry later or check configuration.'}, status_code=503)
     finally:
         trace.timings['http_response'] = round((time.monotonic() - start) * 1000, 3)
+        operational_metrics.record(response.status_code if 'response' in locals() else 500, trace)
         emit(trace)
         current_trace.reset(token)
     response.headers['X-Request-ID'] = trace.request_id
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
     return response
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    # Pydantic's default includes input values; do not echo source/user secrets.
+    return JSONResponse({'detail': 'Invalid request fields; check the API schema.',
+                         'fields': [list(error['loc']) for error in exc.errors()[:12]]}, status_code=422)
+
+
+# CORS wraps authentication/errors too, so allowed clients can read a 401/429.
+app.add_middleware(CORSMiddleware, allow_origins=list(operations.cors_origins), allow_credentials=False,
+    allow_methods=['GET', 'POST', 'DELETE', 'OPTIONS'],
+    allow_headers=['Authorization', 'Content-Type', 'Idempotency-Key', 'Last-Event-ID', 'ngrok-skip-browser-warning'],
+    expose_headers=['X-Request-ID', 'Retry-After'])
 
 
 class ReportRequest(BaseModel):
@@ -95,6 +123,18 @@ class ReportRequest(BaseModel):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get('/ready')
+def readiness():
+    checks = ready()
+    return JSONResponse({'status': 'ready' if all(checks.values()) else 'unavailable', 'checks': checks},
+                        status_code=200 if all(checks.values()) else 503)
+
+
+@app.get('/metrics')
+def metrics():
+    return operational_metrics.snapshot()
 
 @app.post("/report")
 def report(req: ReportRequest):

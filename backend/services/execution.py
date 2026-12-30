@@ -83,7 +83,10 @@ def parallel(branches):
     for name, fn in branches.items():
         def run(fn=fn, name=name):
             with timed(name):
-                return fn()
+                result = fn()
+                from backend.services.progress import provisional_section
+                provisional_section(name, result)
+                return result
         futures[workers.submit(contextvars.copy_context().run, run)] = name
     values, errors = {}, []
     pending = set(futures)

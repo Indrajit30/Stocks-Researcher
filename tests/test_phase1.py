@@ -23,6 +23,7 @@ os.environ.update(FMP_API_KEY='fixture', OPENAI_API_KEY='fixture', NEWS_API_KEY=
                   REPORT_VERIFY_CLAIMS='false', RESEARCH_EXACT_CACHE='false',
                   RESEARCH_LLM_JUDGE='true', RESEARCH_LLM_PLANNER='true', RESEARCH_ENABLED='true',
                   RETRIEVAL_MODE='dense', RERANK_REPORTS='false',
+                  API_AUTH_TOKEN='', API_RATE_PER_MINUTE='1000', API_EXPENSIVE_PER_MINUTE='1000', OTEL_ENABLED='false',
                   PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false')
 
 from fastapi.testclient import TestClient

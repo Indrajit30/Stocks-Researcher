@@ -1,0 +1,4 @@
+# Optional; no collector/export occurs unless OTEL_ENABLED=true and endpoint set.
+# 1.39.1 retains protobuf <7 compatibility with the existing Streamlit dependency.
+opentelemetry-sdk==1.39.1
+opentelemetry-exporter-otlp-proto-http==1.39.1
