@@ -1,5 +1,5 @@
 """Versioned local ingestion shared by report requests; no scheduler required."""
-from backend.services.cache import remember
+from backend.services.cache import digest, remember
 from backend.services.chunking import chunk_text
 from backend.services.config import settings
 from backend.services.filings import filing_from_metadata
@@ -10,7 +10,7 @@ from backend.services.telemetry import timed
 
 def ingest(meta):
     filing = filing_from_metadata(meta)
-    identity = {'accession': filing['accession_number'], 'content_hash': filing['content_hash'],
+    identity = {'ticker': filing.get('ticker'), 'cik': filing['cik'], 'accession': filing['accession_number'], 'content_hash': filing['content_hash'],
                 'parser': settings.parser_version, 'chunker': settings.chunk_version}
 
     def parse():
@@ -20,9 +20,14 @@ def ingest(meta):
             chunks = []
             for section, text in sections.items():
                 for chunk in chunk_text(section, text):
-                    chunks.append({'chunk_id': chunk.chunk_id, 'section': section, 'text': chunk.text,
+                    locator = f'{section}:section_chars={chunk.start}-{chunk.end}'
+                    evidence_id = 'ev_' + digest({**identity, 'locator': locator, 'text': chunk.text})
+                    chunks.append({'chunk_id': chunk.chunk_id, 'evidence_id': evidence_id, 'section': section, 'text': chunk.text,
                                    'start': chunk.start, 'end': chunk.end,
-                                   'metadata': {'doc_type': filing['form'], 'filing_date': filing['filing_date'],
+                                   'metadata': {'ticker': filing.get('ticker'), 'cik': filing['cik'],
+                                                'evidence_id': evidence_id, 'locator': locator,
+                                                'accepted_at': filing.get('accepted_at'),
+                                                'doc_type': filing['form'], 'filing_date': filing['filing_date'],
                                                 'report_date': filing.get('report_date'), 'url': filing['url'],
                                                 'accession_number': filing['accession_number']}})
             if not chunks:
@@ -33,4 +38,4 @@ def ingest(meta):
         parsed = entry['value']
     return {'filing': {k: v for k, v in filing.items() if k != 'html'},
             'chunks': parsed['chunks'], 'identity': identity, 'clean_chars': parsed['clean_chars'],
-            'sections_found': list(parsed['sections']), 'cache_status': entry['_cache_status']}
+            'sections': parsed['sections'], 'sections_found': list(parsed['sections']), 'cache_status': entry['_cache_status']}

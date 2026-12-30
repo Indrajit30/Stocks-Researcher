@@ -4,6 +4,8 @@ import requests
 from backend.services.http_client import get
 from backend.services.cache import remember
 from typing import Any, Dict, Optional
+from datetime import date
+import re
 
 class SECError(Exception):
     pass
@@ -62,6 +64,54 @@ class SECClient:
                     "accession_number": accession[i],
                     "primary_document": primary_doc[i],
                     "report_date": (recent.get('reportDate') or [None] * len(forms))[i],
+                    "accepted_at": (recent.get('acceptanceDateTime') or [None] * len(forms))[i],
                 }
 
         raise SECError(f"No {form_type} found for {ticker}")
+
+    def filing_history(self, ticker, forms, as_of, limit=8, archives=2):
+        from backend.services.cache import normalize_ticker
+        ticker = normalize_ticker(ticker)
+        if not 1 <= limit <= 16 or not 0 <= archives <= 4 or set(forms) - {'10-Q', '10-Q/A', '10-K', '10-K/A'}:
+            raise ValueError('Invalid history bounds/forms')
+        cutoff = date.fromisoformat(str(as_of))
+        if cutoff > date.today():
+            raise ValueError('Future as-of')
+        cik = self.ticker_to_cik(ticker)
+        submission = self.company_submissions(cik)
+        sources = [submission.get('filings', {}).get('recent', {})]
+
+        def select():
+            rows = {}
+            for source in sources:
+                for i, form in enumerate(source.get('form', [])):
+                    try:
+                        filed = source['filingDate'][i]
+                        end = (source.get('reportDate') or [None] * len(source['form']))[i]
+                        if form not in forms or date.fromisoformat(filed) > cutoff or end and date.fromisoformat(end) > cutoff:
+                            continue
+                        acc = source['accessionNumber'][i]
+                        rows[acc] = {'ticker': ticker, 'cik': cik, 'form': form, 'filing_date': filed,
+                                     'report_date': end, 'accession_number': acc, 'primary_document': source['primaryDocument'][i],
+                                     'accepted_at': (source.get('acceptanceDateTime') or [None] * len(source['form']))[i]}
+                    except (KeyError, IndexError, TypeError, ValueError):
+                        continue
+            return sorted(rows.values(), key=lambda row: (row['filing_date'], row['accession_number']), reverse=True)[:limit]
+
+        checked = 0
+        for archive in sorted(submission.get('filings', {}).get('files', []), key=lambda item: item.get('filingTo', ''), reverse=True):
+            if len(select()) >= limit or checked >= archives:
+                break
+            if archive.get('filingFrom', '9999-12-31') > cutoff.isoformat():
+                continue
+            name = archive.get('name', '')
+            if not re.fullmatch(r'CIK\d{10}-submissions-\d+\.json', name):
+                continue
+            sources.append(self.get_json(f'{self.BASE_DATA}/submissions/{name}'))
+            checked += 1
+        return select()
+
+    def company_facts(self, cik):
+        if not re.fullmatch(r'\d{10}', cik):
+            raise ValueError('Invalid CIK')
+        return self.get_json(f'{self.BASE_DATA}/api/xbrl/companyfacts/CIK{cik}.json')

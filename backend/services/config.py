@@ -32,10 +32,18 @@ class Settings:
     profile_ttl: int = int(os.getenv('PROFILE_TTL_SECONDS', '86400'))
     filing_check_ttl: int = int(os.getenv('FILING_CHECK_TTL_SECONDS', '300'))
     report_ttl: int = int(os.getenv('REPORT_TTL_SECONDS', '21600'))
+    retrieval_mode: str = os.getenv('RETRIEVAL_MODE', 'dense')
+    retrieval_candidates: int = int(os.getenv('RETRIEVAL_CANDIDATES', '20'))
+    retrieval_max_tokens: int = int(os.getenv('RETRIEVAL_MAX_TOKENS', '24000'))
+    reranker_path: str = os.getenv('RERANKER_LOCAL_PATH', '')
+    reranker_revision: str = os.getenv('RERANKER_REVISION', '')
+    rerank_reports: bool = os.getenv('RERANK_REPORTS', 'false').lower() == 'true'
+    history_limit: int = int(os.getenv('FILING_HISTORY_LIMIT', '8'))
+    history_archives: int = int(os.getenv('FILING_HISTORY_ARCHIVES', '2'))
     prompt_version: str = 'v1'
     schema_version: str = 'phase1-v1'
-    parser_version: str = 'v1'
-    chunk_version: str = '4000-400-v1'
+    parser_version: str = 'tables-sections-v2'
+    chunk_version: str = '4000-400-tables-v2'
 
     def __post_init__(self):
         positive = ('embedding_dimensions', 'workers', 'max_reports', 'deadline',
@@ -47,6 +55,10 @@ class Settings:
             raise ValueError('Report limits must be finite')
         if self.workers > 64 or self.max_reports > 16:
             raise ValueError('Report worker limits exceed local safety bounds')
+        if (self.retrieval_mode not in ('dense', 'hybrid') or not 1 <= self.retrieval_candidates <= 40
+                or not 1 <= self.history_limit <= 16 or not 0 <= self.history_archives <= 4
+                or not 1000 <= self.retrieval_max_tokens <= 64000):
+            raise ValueError('Invalid retrieval or history limits')
 
 
 settings = Settings()
