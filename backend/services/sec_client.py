@@ -1,6 +1,8 @@
 # backend/services/sec_client.py
 from __future__ import annotations
 import requests
+from backend.services.http_client import get
+from backend.services.cache import remember
 from typing import Any, Dict, Optional
 
 class SECError(Exception):
@@ -23,13 +25,13 @@ class SECClient:
         self.timeout = timeout
 
     def get_json(self, url: str) -> Any:
-        r = self.session.get(url, timeout=self.timeout)
+        r = get(url, headers=dict(self.session.headers), timeout=self.timeout)
         if not r.ok:
             raise SECError(f"HTTP {r.status_code} from SEC: {r.text[:200]}")
         return r.json()
 
     def ticker_to_cik(self, ticker: str) -> str:
-        data = self.get_json(self.TICKER_MAP_URL)  # dict keyed by ints
+        data = remember('sec_ticker_map', {}, lambda: self.get_json(self.TICKER_MAP_URL), ttl=86400)['value']
         t = ticker.upper()
         for _, row in data.items():
             if row.get("ticker", "").upper() == t:
@@ -52,13 +54,14 @@ class SECClient:
         filing_date = recent.get("filingDate", [])
 
         for i, f in enumerate(forms):
-            if f == form_type:
+            if f in (form_type, form_type + '/A'):
                 return {
                     "cik": cik,
                     "form": f,
                     "filing_date": filing_date[i],
                     "accession_number": accession[i],
                     "primary_document": primary_doc[i],
+                    "report_date": (recent.get('reportDate') or [None] * len(forms))[i],
                 }
 
         raise SECError(f"No {form_type} found for {ticker}")

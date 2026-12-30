@@ -2,6 +2,7 @@ import requests
 from datetime import date, timedelta
 from typing import Any, Dict, List
 import os
+from backend.services.http_client import get
 
 
 def is_relevant_to_ticker(article: Dict[str, Any], ticker: str, company_name: str = "") -> bool:
@@ -56,8 +57,7 @@ def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str
     NEWS_API_KEY = os.getenv("NEWS_API_KEY")
     
     if not NEWS_API_KEY:
-        print("Warning: NEWS_API_KEY not set. Please set it in your environment or .env file")
-        return []
+        raise ValueError('NEWS_API_KEY not set')
     
     to_dt = date.today()
     from_dt = to_dt - timedelta(days=days)
@@ -97,13 +97,12 @@ def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str
     }
     
     try:
-        response = requests.get(url, params=params, timeout=10)
+        response = get(url, params=params, timeout=10)
         response.raise_for_status()
         data = response.json()
         
         if data.get("status") != "ok":
-            print(f"NewsAPI error: {data.get('message', 'Unknown error')}")
-            return []
+            raise ValueError('News provider returned an error')
         
         articles = data.get("articles", [])
         
@@ -132,8 +131,7 @@ def get_stock_news(ticker: str, days: int = 7, limit: int = 30) -> List[Dict[str
         return out
     
     except requests.exceptions.RequestException as e:
-        print(f"Error fetching news: {e}")
-        return []
+        raise RuntimeError('News provider unavailable') from None
 
 
 # Alternative: Use Finnhub (also free, no credit card required)
@@ -162,7 +160,7 @@ def get_stock_news_finnhub(ticker: str, days: int = 7, limit: int = 30) -> List[
     }
     
     try:
-        response = requests.get(url, params=params, timeout=10)
+        response = get(url, params=params, timeout=10)
         response.raise_for_status()
         data = response.json()
         
@@ -191,8 +189,7 @@ def get_stock_news_finnhub(ticker: str, days: int = 7, limit: int = 30) -> List[
         return out
     
     except requests.exceptions.RequestException as e:
-        print(f"Error fetching news from Finnhub: {e}")
-        return []
+        raise RuntimeError('News provider unavailable') from None
 
 
 # Fallback: Combine multiple sources

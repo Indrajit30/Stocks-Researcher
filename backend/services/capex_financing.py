@@ -59,6 +59,7 @@ def build_capex_financing_section(
     top_k_each: int = 6,
     max_chunks_total: int = 30,
     max_retries: int = 2,
+    seed_chunks: Optional[List[Dict]] = None,
 ) -> Dict[str, Any]:
     # retrieve evidence chunks using your keyword retriever
     picked: List[Dict] = []
@@ -73,6 +74,13 @@ def build_capex_financing_section(
                 picked.append(ch)
         if len(picked) >= max_chunks_total:
             break
+
+    # Reuse dense CAPEX evidence while retaining every financing keyword query.
+    original_chunks = {ch['chunk_id']: ch for ch in all_chunks}
+    for ch in seed_chunks or []:
+        if ch.get('chunk_id') not in seen:
+            seen.add(ch.get('chunk_id'))
+            picked.append(original_chunks.get(ch.get('chunk_id'), ch))
 
     # Create prompt input: (keep text bounded)
     prompt_chunks = []
@@ -116,6 +124,6 @@ def build_capex_financing_section(
     return {
         "capex_investment_bullets": [],
         "financing_and_capital_allocation": [],
-        "missing": [last_err or "parse_failed"],
+        "missing": ['Financing output did not pass validation.'],
         "_meta": {"failed": True, "chunks_used": len(prompt_chunks)},
     }

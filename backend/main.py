@@ -1,40 +1,40 @@
 from __future__ import annotations
 
-import os
 import json
 from datetime import date
 from typing import Optional
 
-from fastapi import FastAPI, Query
-from fastapi.responses import Response
-from pydantic import BaseModel, Field
+import asyncio
+import contextvars
+import logging
+import time
 
-from backend.services.error import safe_step
-from backend.schemas.equity_report import EquityReport, ReportSection
+from fastapi import FastAPI, Query, Request, HTTPException
+from fastapi.responses import JSONResponse
+from backend.services.cache import normalize_ticker, versioned_key
+from backend.services.config import settings
+from backend.services.execution import admission, orchestrators
+from backend.services.report_workflow import get_report, cached_news, stored_report, deadline_report
+from backend.services.telemetry import Trace, current_trace, emit, timed
+from fastapi.responses import Response
+from pydantic import BaseModel, Field, field_validator
+
+from backend.schemas.equity_report import EquityReport
 
 from backend.services.cache import make_key, load_cache, save_cache
 from backend.services.metrics import SeriesPoint, revenue_cagr, operating_margin, net_debt_to_ebitda
 from backend.services.providers import get_company_profile, get_financial_snapshot
 
-from backend.services.filings import get_latest_filing_html
-from backend.services.html_to_text import html_to_clean_text
-from backend.services.sectioner import split_into_sections
-from backend.services.chunking import chunk_text
-from backend.services.quality import section_quality
+from backend.services.filings import get_latest_filing_html, latest_metadata
+from backend.services.ingestion import ingest
 
-from backend.services.filing_summary_vector import summarize_filing_vector
-from backend.services.rag_pack import bullets_from_answer
 
 from backend.services.chunk_store import get_chunk_by_id
 from backend.services.pdf_report import build_equity_pdf
 
-from backend.services.news import get_stock_news
 from backend.services.llm import LLMClient
 
-from backend.services.business_swot import build_business_and_swot
 
-from backend.services.capex_financing import build_capex_financing_section
-from backend.services.one_pager_summary import generate_one_page_summary
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -48,9 +48,44 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+logging.basicConfig(level=logging.INFO)
+
+
+@app.middleware('http')
+async def request_telemetry(request: Request, call_next):
+    trace = Trace()
+    token = current_trace.set(trace)
+    start = time.monotonic()
+    try:
+        # Validate all legacy entry points before their filesystem or provider access.
+        if 'ticker' in request.query_params:
+            normalize_ticker(request.query_params['ticker'])
+        if 'days' in request.query_params and not 1 <= int(request.query_params['days']) <= 30:
+            raise ValueError('Invalid news window')
+        if 'limit' in request.query_params and not 1 <= int(request.query_params['limit']) <= 100:
+            raise ValueError('Invalid news limit')
+        response = await call_next(request)
+    except ValueError:
+        response = JSONResponse({'detail': 'Invalid request parameters.'}, status_code=422)
+    except Exception as exc:
+        trace.event('http', error_type=type(exc).__name__)
+        response = JSONResponse({'detail': 'Request failed; retry later or check configuration.'}, status_code=503)
+    finally:
+        trace.timings['http_response'] = round((time.monotonic() - start) * 1000, 3)
+        emit(trace)
+        current_trace.reset(token)
+    response.headers['X-Request-ID'] = trace.request_id
+    return response
+
+
 class ReportRequest(BaseModel):
     ticker: str = Field(..., examples=["MSFT"])
     refresh: bool = False
+
+    @field_validator('ticker')
+    @classmethod
+    def validate_ticker(cls, value):
+        return normalize_ticker(value)
 
 
 @app.get("/health")
@@ -79,7 +114,8 @@ def report(req: ReportRequest):
     ]
     latest = fin.get("latest", {}) or {}
 
-    cagr_10y = revenue_cagr(series, years=10) if series else None
+    growth = revenue_cagr(series, max_years=10) if series else None
+    cagr_10y = growth[0] if growth else None
 
     op_margin: Optional[float] = None
     if latest.get("revenue") is not None and latest.get("operating_income") is not None:
@@ -132,317 +168,63 @@ def latest_filing(ticker: str, form: str = "10-Q"):
 
 @app.get("/filings/latest/chunks")
 def latest_filing_chunks(ticker: str, form: str = "10-Q", refresh: bool = False):
-    ticker = ticker.upper()
-    asof = date.today().isoformat()
-
-    cache_key = make_key(f"filing_chunks_{form}", ticker, asof=asof)
-    if not refresh:
-        cached = load_cache(cache_key, ttl_seconds=7 * 24 * 3600)
-        if cached:
-            return {"cached": True, **cached}
-
-    filing = get_latest_filing_html(ticker, form_type=form)
-    clean = html_to_clean_text(filing["html"])
-    sections = split_into_sections(clean)
-
-    all_chunks = []
-    for section_name, section_text in sections.items():
-        chunks = chunk_text(section_name, section_text, chunk_size=4000, overlap=400)
-        for c in chunks:
-            all_chunks.append({
-                "chunk_id": c.chunk_id,
-                "section": c.section,
-                "start": c.start,
-                "end": c.end,
-                "text": c.text,
-            })
-
-    payload = {
-        "ticker": ticker,
-        "form": filing["form"],
-        "filing_date": filing["filing_date"],
-        "source_url": filing["url"],
-        "clean_chars": len(clean),
-        "sections_found": list(sections.keys()),
-        "num_chunks": len(all_chunks),
-        "chunks": all_chunks[:50],
-    }
-
-    save_cache(cache_key, payload)
-    return {"cached": False, **payload}
+    ticker = normalize_ticker(ticker)
+    ingested = ingest(latest_metadata(ticker, form, refresh=refresh))
+    filing = ingested['filing']
+    return {'cached': ingested['cache_status'] in ('hit', 'coalesced'), 'ticker': ticker,
+            'form': filing['form'], 'filing_date': filing['filing_date'], 'source_url': filing['url'],
+            'clean_chars': ingested['clean_chars'], 'sections_found': ingested['sections_found'],
+            'num_chunks': len(ingested['chunks']), 'chunks': ingested['chunks'][:50]}
 
 
 # -------------------------
 # MAIN: Equity report (extended)
 # -------------------------
-@app.get("/equity_report", response_model=EquityReport)
 def equity_report(ticker: str, refresh: bool = False, reindex: bool = False):
-    ticker = ticker.upper()
-    asof = date.today().isoformat()
-    errors = []
-
-    cache_key = make_key("equity_report_v2", ticker, asof=asof)
-    if not refresh:
-        cached = load_cache(cache_key, ttl_seconds=6 * 3600)
-        if cached:
-            return {"ticker": ticker, **cached}
-
-    # 1) Company profile + snapshot metrics
-    profile = safe_step(
-        "company_profile",
-        lambda: get_company_profile(ticker),
-        errors,
-        default={},
-    )
-
-    fin = safe_step(
-        "financial_snapshot",
-        lambda: get_financial_snapshot(ticker),
-        errors,
-        default={},
-    )
-
-    series = [
-        SeriesPoint(year=int(x["year"]), value=float(x["value"]))
-        for x in fin.get("revenue_series", [])
-        if x.get("year") is not None and x.get("value") is not None
-    ]
-    latest = fin.get("latest", {}) or {}
-
-    # Your newer usage is revenue_cagr(series, max_years=10) -> (value, years)
-    cagr_result = revenue_cagr(series, max_years=10) if series else None
-    if cagr_result:
-        cagr_value, cagr_years = cagr_result
-    else:
-        cagr_value, cagr_years = None, None
-
-    op_margin = None
-    if latest.get("revenue") is not None and latest.get("operating_income") is not None:
-        op_margin = operating_margin(float(latest["operating_income"]), float(latest["revenue"]))
-
-    nd_ebitda = None
-    if latest.get("total_debt") is not None and latest.get("cash_and_equiv") is not None and latest.get("ebitda") is not None:
-        nd_ebitda = net_debt_to_ebitda(
-            float(latest["total_debt"]),
-            float(latest["cash_and_equiv"]),
-            float(latest["ebitda"]),
-        )
-
-    metrics = {
-        "revenue_cagr": cagr_value,
-        "revenue_cagr_years": cagr_years,
-        "operating_margin": op_margin,
-        "net_debt_to_ebitda": nd_ebitda,
-    }
-
-    # 2) Latest filing chunks (build once)
-    filing = get_latest_filing_html(ticker, form_type="10-Q")
-    clean = html_to_clean_text(filing["html"])
-    filing_sections = split_into_sections(clean)
-
-    all_chunks = []
-    for section, text in filing_sections.items():
-        for c in chunk_text(section, text):
-            all_chunks.append({"chunk_id": c.chunk_id, "section": c.section, "text": c.text})
-
-    biz_swot = safe_step(
-        "business_swot",
-        lambda: build_business_and_swot(
-            ticker=ticker,
-            filing_chunks=all_chunks,
-            source_url=filing["url"],
-        ),
-        errors,
-        default={"business": None, "swot": None},
-    )
+    return get_report(ticker=ticker, refresh=refresh, reindex=reindex)
 
 
-    # 3) RAG pack questions (existing)
-    q1 = "What were the key financial highlights this quarter? Include revenue, operating income, net income, EPS, and cash flow if disclosed."
-    q2 = "What did the company say about capital expenditures, investing activities, or major investment plans (e.g., data centers, infrastructure)?"
-    q3 = "What were the key risks or uncertainties discussed this quarter?"
-    q4 = "What were the major segment or product line drivers (e.g., cloud, productivity, devices), and what changed year-over-year?"
-
-    s1 = summarize_filing_vector(ticker, filing["form"], filing["filing_date"], all_chunks, q1, filing["url"], force_reindex=reindex)
-    s2 = summarize_filing_vector(ticker, filing["form"], filing["filing_date"], all_chunks, q2, filing["url"], force_reindex=False)
-    s3 = summarize_filing_vector(ticker, filing["form"], filing["filing_date"], all_chunks, q3, filing["url"], force_reindex=False)
-    s4 = summarize_filing_vector(ticker, filing["form"], filing["filing_date"], all_chunks, q4, filing["url"], force_reindex=False)
-
-    sec1 = ReportSection(
-        title="Quarter highlights",
-        bullets=bullets_from_answer(s1["answer"]),
-        citations=s1["citations"],
-    )
-    sec2 = ReportSection(
-        title="Investment & CAPEX signals",
-        bullets=bullets_from_answer(s2["answer"]),
-        citations=s2["citations"],
-    )
-    sec3 = ReportSection(
-        title="Risks mentioned in filing",
-        bullets=bullets_from_answer(s3["answer"]),
-        citations=s3["citations"],
-    )
-    sec4 = ReportSection(
-        title="Segment / product drivers",
-        bullets=bullets_from_answer(s4["answer"]),
-        citations=s4["citations"],
-    )
-
-    quality = {
-        "Quarter highlights": section_quality(s1["citations"]),
-        "Investment & CAPEX signals": section_quality(s2["citations"]),
-        "Risks mentioned in filing": section_quality(s3["citations"]),
-        "Segment / product drivers": section_quality(s4["citations"]),
-    }
-
-    # 4) Latest news
-    news_items = safe_step(
-        "news",
-        lambda: get_stock_news(ticker, days=7, limit=15),
-        errors,
-        default=[],
-    )
-
-    news_block = {"window_days": 7, "articles": news_items[:8]}
-
-    llm = LLMClient()
-
-    one_page_summary = generate_one_page_summary(
-        llm_client=llm,
-        ticker=ticker,
-        as_of=asof,
-        company_profile=profile,
-        metrics=metrics,
-        rag_sections={
-            "quarter_highlights": {
-                "bullets": sec1.bullets,
-                "citations": [c.model_dump() for c in sec1.citations],
-            },
-            "capex_signals": {
-                "bullets": sec2.bullets,
-                "citations": [c.model_dump() for c in sec2.citations],
-            },
-            "risks": {
-                "bullets": sec3.bullets,
-                "citations": [c.model_dump() for c in sec3.citations],
-            },
-            "segment_drivers": {
-                "bullets": sec4.bullets,
-                "citations": [c.model_dump() for c in sec4.citations],
-            },
-            "business": biz_swot.get("business", {}),
-            "swot": biz_swot.get("swot", {}),
-            "news": news_block,
-        },
-    )
-    # -------------------------
-    # NEW (4): CAPEX & Financing lens section
-    # -------------------------
-    capex_financing = {}
+@app.get('/equity_report', response_model=EquityReport)
+async def equity_report_http(request: Request, ticker: str, refresh: bool = False, reindex: bool = False):
+    ticker = normalize_ticker(ticker)
+    trace = current_trace.get()
+    slots = admission
+    if not slots.acquire(blocking=False):
+        raise HTTPException(503, 'Report capacity reached; retry later.')
     try:
-        llm = LLMClient()  # uses OPENAI_API_KEY
-        capex_financing = build_capex_financing_section(
-            llm_client=llm,
-            ticker=ticker,
-            company_name=(profile.get("name") or profile.get("companyName") or ticker),
-            as_of=asof,
-            all_chunks=all_chunks,
-        )
-    except Exception as e:
-        capex_financing = {
-            "capex_investment_bullets": [],
-            "financing_and_capital_allocation": [],
-            "missing": [f"capex_financing_failed: {str(e)}"],
-        }
-
-    # -------------------------
-    # NEW (2): One-page summary (executive)
-    # -------------------------
-    one_page_summary = {}
-    try:
-        llm = LLMClient()
-        one_page_summary = generate_one_page_summary(
-            llm_client=llm,
-            ticker=ticker,
-            as_of=asof,
-            company_profile=profile,
-            metrics=metrics,
-            rag_sections={
-                "quarter_highlights": {"bullets": sec1.bullets, "citations": [c.model_dump() for c in sec1.citations]},
-                "capex_signals": {"bullets": sec2.bullets, "citations": [c.model_dump() for c in sec2.citations]},
-                "risks": {"bullets": sec3.bullets, "citations": [c.model_dump() for c in sec3.citations]},
-                "segment_drivers": {"bullets": sec4.bullets, "citations": [c.model_dump() for c in sec4.citations]},
-                "business": biz_swot.get("business", {}),
-                "swot": biz_swot.get("swot", {}),
-                "capex_financing": capex_financing,
-                "news": news_block,
-            },
-        )
-    except Exception as e:
-        one_page_summary = {
-            "as_of": asof,
-            "bullets": [{"label": "Error", "text": f"one_page_summary_failed: {str(e)}", "citations": []}],
-            "notes": "LLM generation failed",
-        }
-
-    # -------------------------
-    # NEW: Provenance (for Sources section + PDF)
-    # -------------------------
-    try:
-        chunk_ids = []
-        for sec in [sec1, sec2, sec3, sec4]:
-            for c in sec.citations:
-                if c.chunk_id:
-                    chunk_ids.append(c.chunk_id)
-        provenance = {
-            "sec_urls": [filing["url"]] if filing.get("url") else [],
-            "chunk_ids": sorted(set(chunk_ids))[:25],  # cap for PDF + UI
-            "form": filing.get("form"),
-            "filing_date": filing.get("filing_date"),
-        }
+        future = orchestrators.submit(contextvars.copy_context().run, equity_report, ticker, refresh, reindex)
     except Exception:
-        provenance = {"sec_urls": [filing.get("url")] if filing.get("url") else [], "chunk_ids": []}
-    
+        slots.release()
+        raise
+    future.add_done_callback(lambda _: slots.release())
+    wrapped = asyncio.wrap_future(future)
+    wrapped.add_done_callback(lambda result: result.exception() if not result.cancelled() else None)
+    try:
+        while not wrapped.done():
+            if await request.is_disconnected():
+                trace.cancelled.set()
+                future.cancel()
+                raise HTTPException(499, 'Request cancelled.')
+            if trace.remaining() <= 0:
+                trace.cancelled.set()
+                future.cancel()
+                return deadline_report(ticker, trace)
+            await asyncio.wait({wrapped}, timeout=0.05)
+        return await wrapped
+    except asyncio.CancelledError:
+        trace.cancelled.set()
+        future.cancel()
+        raise
 
 
-    payload = {
-        "asof": asof,
-        "company": profile,
-        "metrics": metrics,
-        "filing": {
-            "form": filing["form"],
-            "filing_date": filing["filing_date"],
-            "source_url": filing["url"],
-        },
-        "sections": [sec1.model_dump(), sec2.model_dump(), sec3.model_dump(), sec4.model_dump()],
-        "section_quality": quality,
-        "business": biz_swot["business"],
-        "swot": biz_swot["swot"],
-        "news": news_block,
-        "_errors": errors,
-        "one_page_summary": one_page_summary,
-        # NEW keys (UI + PDF)
-        "capex_financing": capex_financing or None,
-        "one_page_summary": one_page_summary or None,
-        "provenance": provenance or None,
-    }
-
-    save_cache(cache_key, payload)
-    return {"ticker": ticker, **payload}
-
-
-# -------------------------
-# Chunk lookup (keep)
-# -------------------------
 @app.get("/filings/chunk")
-def filing_chunk(ticker: str, form: str, filing_date: str, chunk_id: str):
+def filing_chunk(ticker: str, form: str, filing_date: str, chunk_id: str, index_id: Optional[str] = None):
     ticker = ticker.upper()
-    ch = get_chunk_by_id(ticker, form, filing_date, chunk_id)
+    ch = get_chunk_by_id(ticker, form, filing_date, chunk_id, index_id=index_id)
     if not ch:
         return {
             "found": False,
-            "message": "Chunk not found. If this is the first run, call /filings/summary_vector?reindex=true to create meta.",
+            "message": "Chunk not found. Generate the report to create its evidence index.",
         }
     return {
         "found": True,
@@ -459,9 +241,16 @@ def filing_chunk(ticker: str, form: str, filing_date: str, chunk_id: str):
 # PDF export (keep)
 # -------------------------
 @app.get("/equity_report.pdf")
-def equity_report_pdf(ticker: str, refresh: bool = False, reindex: bool = False):
-    report = equity_report(ticker=ticker, refresh=refresh, reindex=reindex)
-    pdf_bytes = build_equity_pdf(report)
+async def equity_report_pdf(request: Request, ticker: str, refresh: bool = False, reindex: bool = False, report_id: Optional[str] = None):
+    ticker = normalize_ticker(ticker)
+    try:
+        report = await asyncio.to_thread(stored_report, report_id, ticker) if report_id else await equity_report_http(request, ticker, refresh, reindex)
+    except FileNotFoundError:
+        raise HTTPException(404, 'Report snapshot not found.') from None
+    def render():
+        with timed('pdf'):
+            return build_equity_pdf(report)
+    pdf_bytes = await asyncio.to_thread(render)
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
@@ -474,19 +263,12 @@ def equity_report_pdf(ticker: str, refresh: bool = False, reindex: bool = False)
 # -------------------------
 @app.get("/news")
 def news(ticker: str, days: int = 7, limit: int = 30, refresh: bool = False):
-    ticker = ticker.upper()
-    asof = date.today().isoformat()
-
-    cache_key = make_key("news", ticker, asof=asof)
-    if not refresh:
-        cached = load_cache(cache_key, ttl_seconds=60 * 30)
-        if cached:
-            return {"cached": True, "asof": asof, "ticker": ticker, "articles": cached["articles"]}
-
-    articles = get_stock_news(ticker, days=days, limit=limit)
-    payload = {"asof": asof, "ticker": ticker, "articles": articles}
-    save_cache(cache_key, payload)
-    return {"cached": False, **payload}
+    ticker = normalize_ticker(ticker)
+    if not 1 <= days <= 30 or not 1 <= limit <= 100:
+        raise HTTPException(422, 'Invalid news window or limit.')
+    entry = cached_news(ticker, days=days, limit=limit, refresh=refresh)
+    return {'cached': entry['_cache_status'] in ('hit', 'coalesced'),
+            'asof': date.today().isoformat(), 'ticker': ticker, 'articles': entry['value']}
 
 
 @app.get("/news/summary")
@@ -494,13 +276,16 @@ def news_summary(ticker: str, days: int = 7, limit: int = 25, refresh: bool = Fa
     ticker = ticker.upper()
     asof = date.today().isoformat()
 
-    cache_key = make_key("news_summary", ticker, asof=asof)
+    news_entry = cached_news(ticker, days=days, limit=limit, refresh=refresh)
+    cache_key = versioned_key('news_summary_v2', {'ticker': normalize_ticker(ticker), 'days': days,
+                            'limit': limit, 'asof': asof, 'model': settings.model, 'prompt': settings.prompt_version,
+                            'news_revision': news_entry['revision'], 'news_fetched_at': news_entry['fetched_at']})
     if not refresh:
-        cached = load_cache(cache_key, ttl_seconds=60 * 60)
+        cached = load_cache(cache_key, ttl_seconds=settings.news_ttl)
         if cached:
             return {"cached": True, **cached}
 
-    articles = get_stock_news(ticker, days=days, limit=limit)
+    articles = news_entry["value"]
 
     # compact context
     lines = []
@@ -542,7 +327,7 @@ Output JSON with keys:
             "catalysts": [],
             "risks": [],
             "notable_articles": [],
-            "_raw": raw[:2000],
+
         }
 
     payload = {

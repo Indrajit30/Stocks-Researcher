@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pydantic import BaseModel,Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Any, Dict, List, Optional
 
 class Citation(BaseModel):
@@ -89,6 +89,7 @@ class Provenance(BaseModel):
 
 
 class EquityReport(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
     ticker: str
     asof: str
     company: Dict[str, Any]
@@ -104,5 +105,13 @@ class EquityReport(BaseModel):
     one_page_summary: Optional[OnePageSummary] = None
     capex_financing: Optional[CapexFinancingSection] = None
     provenance: Optional[Provenance] = None
+    errors: List[Dict[str, Any]] = Field(default_factory=list, alias='_errors')
+    timings_ms: Dict[str, float] = Field(default_factory=dict, alias='_timings_ms')
+    telemetry: Optional[Dict[str, Any]] = Field(default=None, alias='_telemetry')
+    status: str = 'complete'
+    freshness: Dict[str, Any] = Field(default_factory=dict)
+    request_id: Optional[str] = None
+    report_id: Optional[str] = None
+    cache_status: Optional[str] = None
 
 EquityReport.model_rebuild()

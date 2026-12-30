@@ -16,5 +16,5 @@ def safe_step(step: str, fn, errors: list, default: Any = None) -> Any:
     try:
         return fn()
     except Exception as e:
-        errors.append(StepError(step=step, error_type=type(e).__name__, message=str(e)).to_dict())
+        errors.append(StepError(step=step, error_type=type(e).__name__, message='Stage unavailable.').to_dict())
         return default

@@ -80,6 +80,6 @@ def generate_one_page_summary(
         "bullets": [
             {"label": "Error", "text": "One-page summary generation failed.", "citations": []}
         ],
-        "notes": last_err or "Unknown error",
+        "notes": "Executive summary output did not pass validation.",
         "_meta": {"failed": True},
     }

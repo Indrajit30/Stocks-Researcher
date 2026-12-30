@@ -4,6 +4,7 @@ import os
 import requests
 from typing import Any, Dict, Optional
 from dotenv import load_dotenv
+from backend.services.http_client import get
 
 load_dotenv()
 
@@ -19,17 +20,17 @@ class FMPClient:
 
     def __init__(self, api_key: Optional[str] = None, timeout: int = 30):
         self.api_key = api_key or os.getenv("FMP_API_KEY")
-        if not self.api_key:
-            raise FMPError("Missing FMP_API_KEY. Put it in .env or environment.")
         self.timeout = timeout
         self.session = requests.Session()
 
     def get(self, path: str, params: Optional[Dict[str, Any]] = None) -> Any:
+        if not self.api_key:
+            raise FMPError('Missing FMP_API_KEY')
         params = dict(params or {})
         params["apikey"] = self.api_key
 
         url = f"{self.BASE_URL}/{path.lstrip('/')}"
-        r = self.session.get(url, params=params, timeout=self.timeout)
+        r = get(url, params=params, timeout=self.timeout)
 
         # basic error handling
         if r.status_code == 401 or r.status_code == 403:

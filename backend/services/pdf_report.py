@@ -458,6 +458,11 @@ def build_equity_pdf(report: Dict[str, Any], include_sources: bool = False) -> b
         other_pages_frame_fn=lambda: draw_continuation_frame(c, report, width, height),
     )
 
+    if report.get('status') == 'partial':
+        flow.heading('Partial report')
+        flow.wrapped('Some sources or analysis stages were unavailable. Missing information is explicitly marked below.',
+                     font=FONT_BODY, size=9.5, lh=11)
+
     # -------------------------
     # One-page Summary (CAP 8)
     # -------------------------
