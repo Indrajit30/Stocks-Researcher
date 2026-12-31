@@ -23,6 +23,19 @@ jobs:
         with:
           name: offline-evaluation
           path: /tmp/phase4-eval.json
+  mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-mcp.lock
+      - run: pip install -r requirements-mcp.lock
+      - run: python -m pip check
+      - run: python -B -m unittest discover -s tests -q
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 10

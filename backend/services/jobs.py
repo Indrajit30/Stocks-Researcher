@@ -3,6 +3,7 @@
 Not a durable distributed queue: interrupted jobs fail safely on process restart.
 """
 import contextvars
+import atexit
 import fcntl
 import json
 import re
@@ -26,6 +27,15 @@ from backend.services.telemetry import Trace, current_trace, emit
 TERMINAL = {'complete', 'partial', 'abstained', 'clarification_required', 'failed', 'cancelled'}
 _process_owners = {}
 _process_lock = threading.Lock()
+
+
+@atexit.register
+def close_process_locks():
+    # Keep exclusion for the process lifetime, then close before file finalizers.
+    # Executor workers are joined by Python before ordinary atexit callbacks.
+    for _, handle in _process_owners.values():
+        handle.close()
+    _process_owners.clear()
 
 
 class JobStore:

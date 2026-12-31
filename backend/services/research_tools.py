@@ -135,8 +135,9 @@ def numeric_value(row, ledger, seen=None):
 
 
 class ResearchTools:
-    def __init__(self, request, budget):
+    def __init__(self, request, budget, *, financial_reader=None):
         self.request, self.budget = request, budget
+        self.financial_reader = financial_reader
         self.ledger = EvidenceLedger(request)
 
     def validate_task(self, task):
@@ -229,7 +230,7 @@ class ResearchTools:
         return self.calculation(metric, 'difference', [pairs[0][0].evidence_id, pairs[0][1].evidence_id], start, end, pairs[0][0].unit)
 
     def facts(self, args, outcomes):
-        result = financial_metric(args)
+        result = (self.financial_reader or financial_metric)(args)
         ids = [self.add_fact(row) for row in result['evidence']]
         if result['value'] is None:
             return [], 'unknown'

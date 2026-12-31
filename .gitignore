@@ -16,3 +16,4 @@ frontend/dist/
 evals/local/
 frontend/test-results/
 frontend/playwright-report/
+.venv-mcp/

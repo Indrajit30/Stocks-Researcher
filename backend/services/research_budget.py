@@ -12,7 +12,8 @@ class ResearchBudget:
                     'max_tokens': 500000 if deep else 250000, 'max_cost_usd': 0.25 if deep else 0.10,
                     'max_tool_calls': 12 if deep else 8, 'max_corrections': 2 if deep else 1}
         overrides = request.limits.model_dump(exclude_none=True)
-        self.limits = {key: min(value, overrides.get(key, value)) for key, value in defaults.items()}
+        self.limits = {key: min(value, overrides.get(key, value), trace.limits.get(key, value))
+                       for key, value in defaults.items()}
         trace.limits.update(self.limits)
         self.trace = trace
         self.lock = threading.Lock()
