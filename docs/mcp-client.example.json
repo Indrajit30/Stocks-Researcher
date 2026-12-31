@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "stocks-researcher": {
+      "command": "/absolute/path/Stocks-Researcher/.venv-mcp/bin/python",
+      "args": ["/absolute/path/Stocks-Researcher/scripts/run_mcp.py"],
+      "env": {
+        "MCP_ENABLED": "true",
+        "MCP_ALLOW_LIVE": "false",
+        "MCP_ALLOW_GENERATION": "false"
+      }
+    }
+  }
+}

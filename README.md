@@ -316,7 +316,31 @@ The held-out fixture results use controlled provider outputs and mock embeddings
 They do not establish real-model correctness or the live 3–4 minute latency target.
 FinanceBench is separately imported for noncommercial evaluation; it is not bundled
 as product data. Human-adjudicated issuer QA and capped live comparisons remain
-open acceptance gates. Phase 5 has not started.
+open acceptance gates. Phase 5 has started with the local MCP increment below.
+
+---
+
+## Phase 5.1 local MCP
+
+The optional stdio server exposes six read-only tools for profiles, financial
+metrics, filing search, company comparison, risk evidence and equity reports.
+It reuses existing services, source ledgers and arithmetic. Live access and model
+generation are disabled by default; cached data needs no provider keys.
+
+Use a separate Python 3.12 environment because SDK v2 needs newer IDNA than the
+unchanged API dependency lock:
+
+```bash
+python3.12 -m venv .venv-mcp
+.venv-mcp/bin/python -m pip install -r requirements-mcp.lock
+MCP_ENABLED=true .venv-mcp/bin/python -B scripts/run_mcp.py
+```
+
+The server waits on stdin and opens no network port. Adapt the
+[example MCP client configuration](docs/mcp-client.example.json) with absolute paths.
+See [Phase 5.1 setup, tools, measurements and remaining scope](docs/phase5-results.md)
+before enabling any live access. Remote MCP, the comparison UI, transcripts,
+watchlists and experimental retrieval remain separate optional increments.
 
 ---
 
