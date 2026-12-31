@@ -34,11 +34,11 @@ Stocks Researcher automates the equity research workflow by combining authoritat
 
 The system fetches regulatory filings through the SEC API, processes and chunks the documents, and stores their embeddings inside a FAISS vector database for efficient semantic retrieval.
 
-When a user requests a company report, the application retrieves the most relevant filing excerpts from FAISS and provides them as context to an LLM, enabling grounded and accurate summarization.
+When a user requests a company report, the application retrieves filing excerpts from FAISS and provides them as context to an LLM. Source grounding and the optional claim checks help review the output; generated analysis still requires verification.
 
 To complement qualitative insights, the system integrates financial indicators such as revenue CAGR, operating margin, and leverage metrics via the Financial Modeling Prep (FMP) API. Recent company developments are added through a market news API.
 
-The result is a unified, structured equity research report generated in minutes instead of hours.
+The result is a unified, structured equity research report with source links. Runtime depends on provider latency, filing size and cache state; measured offline results are documented below.
 
 ---
 
@@ -125,10 +125,12 @@ cd Stocks-Researcher
 ---
 
 ### 2. Backend setup
+Use Python 3.12 and Node 22.18 or newer (CI/container use Node 22.22.0).
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate   # Mac/Linux
-pip install -r requirements.txt
+pip install -r requirements.lock
 ```
 Before starting the backend, create a .env file in the root directory of the project.
 
@@ -145,7 +147,7 @@ NEWS_API_KEY=your_news_api_key
 
 ### 3. Start the backend server
 ```bash
-python -m uvicorn backend.main:app --port 8000
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
 Backend will be available at:
@@ -166,7 +168,7 @@ To use another backend, copy `frontend/.env.example` to `frontend/.env` and set
 ### 5. Frontend setup
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -257,7 +259,64 @@ Run the synthetic research ablation without provider calls:
 python -B scripts/eval_phase3.py --output docs/benchmarks/phase3-research.json
 ```
 
-Phase 4 has not started.
+Phase 4 adds a persisted local job API and progress UI; see the next section.
+
+---
+
+## Phase 4 progress, evaluation and local deployment
+
+The UI offers standard reports and custom/deep research, actual stage status,
+source excerpts, as-of/freshness labels, claim status and cited snapshot PDFs.
+Streams reconnect to existing jobs; they never resubmit paid research automatically.
+The synchronous APIs remain available.
+
+The additive API is `POST /research/jobs`, `GET /research/jobs/{id}`,
+`GET /research/jobs/{id}/events` and `DELETE /research/jobs/{id}`. Supply an
+`Idempotency-Key` on submission; resume SSE with `Last-Event-ID` or `?after=`.
+Jobs/results/events persist in `data/jobs.sqlite3`, expire after 24 hours, and share
+the existing bounded worker capacity. Run exactly **one backend process per data
+volume**. Restarted in-flight jobs fail explicitly instead of repeating provider calls.
+
+For local containers:
+
+```bash
+cp .env.example .env
+# Configure provider keys/contact details locally; never commit .env.
+docker compose up --build
+```
+
+The UI is at `http://127.0.0.1:8080`; the API is at `http://127.0.0.1:8000`.
+Compose binds to loopback and stores data in a named volume. `/health` is liveness,
+`/ready` checks local pricing/storage/job readiness, and `/metrics` returns process
+counters. Optional `API_AUTH_TOKEN` protects the workspace; enter it in the UI's
+Workspace access control. It stays in tab memory. Never embed a secret in `VITE_*`.
+This is a single trusted workspace, not a multi-tenant service.
+
+CI runs offline backend/stream tests, frontend parser/browser tests, lint,
+TypeScript checks and build. Optional OpenTelemetry exports metadata only, and is
+disabled by default. Review [Phase 4 results and operations](docs/phase4-results.md)
+for configuration, API examples, licensing, measured limits and remaining gates.
+
+```bash
+python -B -m unittest discover -s tests -q
+python -B scripts/eval_phase4.py --rerank --output docs/benchmarks/phase4-evaluation.json
+python -B scripts/benchmark_jobs.py --samples 100 --output docs/benchmarks/phase4-jobs.json
+cd frontend
+npm ci
+npm test
+npm run lint
+npx tsc --noEmit -p tsconfig.app.json
+npx tsc --noEmit -p tsconfig.node.json
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+The held-out fixture results use controlled provider outputs and mock embeddings.
+They do not establish real-model correctness or the live 3–4 minute latency target.
+FinanceBench is separately imported for noncommercial evaluation; it is not bundled
+as product data. Human-adjudicated issuer QA and capped live comparisons remain
+open acceptance gates. Phase 5 has not started.
 
 ---
 

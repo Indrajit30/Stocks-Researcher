@@ -12,3 +12,7 @@ frontend/dist/
 .env.*
 !.env.example
 !frontend/.env.example
+# Locally imported noncommercial/licensed benchmark data is not product data.
+evals/local/
+frontend/test-results/
+frontend/playwright-report/

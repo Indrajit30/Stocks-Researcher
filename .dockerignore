@@ -1,0 +1,12 @@
+.git
+.env*
+!.env.example
+myenv
+.venv
+venv
+data
+frontend
+**/__pycache__
+**/*.pyc
+.DS_Store
+Stocks_Researcher_V2_Implementation_Plan.md

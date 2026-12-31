@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: .
+    env_file: ${STOCKS_ENV_FILE:-.env}
+    volumes:
+      - research-data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    cpus: 2.0
+    mem_limit: 2g
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    cpus: 1.0
+    mem_limit: 256m
+    pids_limit: 64
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  research-data:

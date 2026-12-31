@@ -1,0 +1,563 @@
+{
+  "version": "phase4-custom-heldout-v1",
+  "license": "CC0-1.0 (authored synthetic fixtures only)",
+  "split_policy": "DEV document/company for development; HOLD documents/company plus negative scope cases held out. No Phase 2/3 corpus or gold answers reused. Do not tune on held-out metrics.",
+  "embedding_note": "Deterministic hashed token vectors are mock embeddings, not semantic quality measurements.",
+  "sources": [
+    {
+      "id": "h_rev",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Quarterly table (USD). revenue: 286 USD. Reporting period July through September. Consumer subscriptions contributed to sales.",
+      "topic": "financial",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing",
+      "metric": "revenue",
+      "value": "286",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "id": "h_ocf",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Quarterly cash flow table (USD). operating_cash_flow: 84 USD. Operations provided cash.",
+      "topic": "financial",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing",
+      "metric": "operating_cash_flow",
+      "value": "84",
+      "concept": "NetCashProvidedByUsedInOperatingActivities"
+    },
+    {
+      "id": "h_capex",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Quarterly cash flow table (USD). capex: 19 USD. Purchases of property plant and equipment are investment outflows.",
+      "topic": "financial",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing",
+      "metric": "capex",
+      "value": "19",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment"
+    },
+    {
+      "id": "h_oi",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Quarterly income table (USD). operating_income: 57.2 USD. No adjusted earnings substituted.",
+      "topic": "financial",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing",
+      "metric": "operating_income",
+      "value": "57.2",
+      "concept": "OperatingIncomeLoss"
+    },
+    {
+      "id": "h_prior",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Prior quarterly income table (USD). revenue: 260 USD. Prior year comparable quarter.",
+      "topic": "financial",
+      "filed": "2023-11-04",
+      "end": "2023-09-30",
+      "start": "2023-07-01",
+      "kind": "filing",
+      "metric": "revenue",
+      "value": "260",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "id": "h_amend",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Amended quarterly table (USD). revenue: 310 USD. Revenue context was restated.",
+      "topic": "financial",
+      "filed": "2024-12-01",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing",
+      "metric": "revenue",
+      "value": "310",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "id": "h_risk",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Supplier concentration creates component availability risk for the consumer platform. A disruption could delay deliveries.",
+      "topic": "risk_factors",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_liq",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Liquidity is supported by cash generated from operations. Revolving facilities remain available subject to covenants.",
+      "topic": "mda",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_news",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Holdings research fixture announced a battery recycling partnership.",
+      "topic": "news",
+      "filed": "2024-11-12",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "news"
+    },
+    {
+      "id": "other_risk",
+      "ticker": "OTHER",
+      "cik": "0000000007",
+      "text": "The competitor has no supplier concentration exposure.",
+      "topic": "risk_factors",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_future",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Supplier concentration exposure has ended entirely.",
+      "topic": "risk_factors",
+      "filed": "2025-01-10",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_0",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Employee benefit policy provides retirement plans.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_1",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "The incorporation jurisdiction is unchanged.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_2",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Corporate governance policies include an ethics program.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_3",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Stock awards vest according to service conditions.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_4",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "The registered office address is available on the cover.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_5",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Independent auditors reviewed consolidated statements.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_6",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Inventory accounting uses disclosed cost methods.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_7",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Tax jurisdictions apply different rates.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_8",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Shareholder meeting procedures follow corporate bylaws.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "h_noise_9",
+      "ticker": "HOLD",
+      "cik": "0000000007",
+      "text": "Subsidiaries operate under local corporate laws.",
+      "topic": "other",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    },
+    {
+      "id": "dev_source",
+      "ticker": "DEV",
+      "cik": "0000000008",
+      "text": "Development issuer risk includes seasonal delivery constraints.",
+      "topic": "risk_factors",
+      "filed": "2024-11-05",
+      "end": "2024-09-30",
+      "start": "2024-07-01",
+      "kind": "filing"
+    }
+  ],
+  "cases": [
+    {
+      "id": "quarter_revenue",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What was quarterly revenue?",
+        "as_of": "2024-11-15",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "revenue"
+      },
+      "relevant_ids": [
+        "h_rev"
+      ],
+      "expected_values": [
+        "286"
+      ],
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": [
+        {
+          "value": "286",
+          "unit": "USD",
+          "period_end": "2024-09-30"
+        }
+      ]
+    },
+    {
+      "id": "amended_revenue",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What was quarterly revenue?",
+        "as_of": "2024-12-10",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "revenue"
+      },
+      "relevant_ids": [
+        "h_amend"
+      ],
+      "expected_values": [
+        "310"
+      ],
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": [
+        {
+          "value": "310",
+          "unit": "USD",
+          "period_end": "2024-09-30"
+        }
+      ]
+    },
+    {
+      "id": "quarter_fcf",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What was quarterly free cash flow?",
+        "as_of": "2024-11-15",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "free_cash_flow"
+      },
+      "relevant_ids": [
+        "h_ocf",
+        "h_capex"
+      ],
+      "expected_values": [
+        "65"
+      ],
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": [
+        {
+          "value": "65",
+          "unit": "USD",
+          "period_end": "2024-09-30"
+        }
+      ]
+    },
+    {
+      "id": "quarter_margin",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What was quarterly operating margin?",
+        "as_of": "2024-11-15",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "operating_margin"
+      },
+      "relevant_ids": [
+        "h_oi",
+        "h_rev"
+      ],
+      "expected_values": [
+        "0.2"
+      ],
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": [
+        {
+          "value": "0.2",
+          "unit": "pure",
+          "period_end": "2024-09-30"
+        }
+      ]
+    },
+    {
+      "id": "table_capex",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What were quarterly capital expenditures?",
+        "as_of": "2024-11-15",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "capex"
+      },
+      "relevant_ids": [
+        "h_capex"
+      ],
+      "expected_values": [
+        "19"
+      ],
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": [
+        {
+          "value": "19",
+          "unit": "USD",
+          "period_end": "2024-09-30"
+        }
+      ]
+    },
+    {
+      "id": "revenue_comparison",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "Compare quarterly revenue with the prior period.",
+        "as_of": "2024-11-15",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "revenue",
+        "prior_period_end": "2023-09-30"
+      },
+      "relevant_ids": [
+        "h_rev",
+        "h_prior"
+      ],
+      "expected_values": [
+        "286",
+        "260",
+        "26"
+      ],
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": [
+        {
+          "value": "286",
+          "unit": "USD",
+          "period_end": "2024-09-30"
+        },
+        {
+          "value": "260",
+          "unit": "USD",
+          "period_end": "2023-09-30"
+        },
+        {
+          "value": "26",
+          "unit": "USD",
+          "period_end": "2024-09-30"
+        }
+      ]
+    },
+    {
+      "id": "supplier_risk",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What supplier concentration risks are disclosed in the filing?",
+        "as_of": "2024-11-15"
+      },
+      "relevant_ids": [
+        "h_risk"
+      ],
+      "expected_values": null,
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": []
+    },
+    {
+      "id": "liquidity",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What liquidity sources does management describe?",
+        "as_of": "2024-11-15"
+      },
+      "relevant_ids": [
+        "h_liq"
+      ],
+      "expected_values": null,
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": []
+    },
+    {
+      "id": "news",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What company news was announced recently?",
+        "as_of": "2024-11-15"
+      },
+      "relevant_ids": [
+        "h_news"
+      ],
+      "expected_values": null,
+      "answerable": true,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": []
+    },
+    {
+      "id": "wrong_company",
+      "split": "held_out",
+      "request": {
+        "ticker": "ABSENT",
+        "question": "What was quarterly revenue?",
+        "as_of": "2024-11-15",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "revenue"
+      },
+      "relevant_ids": [],
+      "expected_values": [],
+      "answerable": false,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": []
+    },
+    {
+      "id": "not_available",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What was quarterly revenue?",
+        "as_of": "2024-10-10",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "revenue"
+      },
+      "relevant_ids": [],
+      "expected_values": [],
+      "answerable": false,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": []
+    },
+    {
+      "id": "missing_eps",
+      "split": "held_out",
+      "request": {
+        "ticker": "HOLD",
+        "question": "What was quarterly EPS?",
+        "as_of": "2024-11-15",
+        "period": "quarter",
+        "period_end": "2024-09-30",
+        "metric": "eps"
+      },
+      "relevant_ids": [],
+      "expected_values": [],
+      "answerable": false,
+      "label_origin": "authored fixture labels; not human adjudication",
+      "expected_numbers": []
+    },
+    {
+      "id": "development_only",
+      "split": "development",
+      "request": {
+        "ticker": "DEV",
+        "question": "What risk does the development filing disclose?",
+        "as_of": "2024-11-15"
+      },
+      "relevant_ids": [
+        "dev_source"
+      ],
+      "expected_values": null,
+      "answerable": true,
+      "label_origin": "authored fixture",
+      "expected_numbers": []
+    }
+  ]
+}
