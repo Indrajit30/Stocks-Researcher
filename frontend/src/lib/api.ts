@@ -1,7 +1,25 @@
 // API Client for Stock Intelligence Backend
 
-// export const API_BASE = "http://127.0.0.1:8000";
-export const API_BASE = "https://venessa-nonpreventable-tanisha.ngrok-free.dev";
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+
+// An optional workspace key lives in memory only, never in a Vite build or URL.
+let workspaceToken = "";
+export function setWorkspaceToken(value: string) { workspaceToken = value.trim(); }
+export function apiFetch(path: string, init: RequestInit = {}) {
+  const headers = new Headers(init.headers);
+  if (workspaceToken) headers.set("Authorization", `Bearer ${workspaceToken}`);
+  headers.set("ngrok-skip-browser-warning", "true");
+  return fetch(path.startsWith(`${API_BASE}/`) ? path : `${API_BASE}${path}`, { ...init, headers });
+}
+
+export async function downloadPdf(url: string, filename: string) {
+  const response = await apiFetch(url);
+  if (!response.ok) throw new Error(`PDF unavailable (${response.status}).`);
+  const objectUrl = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = objectUrl; link.download = filename; link.click();
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}
 
 // Types for the API responses
 export interface Company {
@@ -20,16 +38,23 @@ export interface Metrics {
 }
 
 export interface Filing {
+  index_id?: string;
+  accession_number?: string;
+  report_date?: string;
   form?: string;
   filing_date?: string;
   source_url?: string;
 }
 
 export interface Citation {
+  evidence_id?: string;
+  accession_number?: string;
+  period_end?: string;
+  filing_date?: string;
   chunk_id: string;
   section?: string;
   source_url?: string;
-  score?: number;
+  score?: number | null;
 }
 
 export interface Bullet {
@@ -96,6 +121,7 @@ export interface ApiError {
   step: string;
   error_type: string;
   message: string;
+  http_status?: number;
 }
 
 export interface CapexFinancing {
@@ -105,6 +131,11 @@ export interface CapexFinancing {
 }
 
 export interface EquityReport {
+  cache_status?: string;
+  verification?: { enabled: boolean; status: string };
+  freshness?: Record<string, { fetched_at: number }>;
+  report_id?: string;
+  status?: "complete" | "partial";
   ticker: string;
   asof?: string;
   company: Company;
@@ -170,9 +201,8 @@ export async function fetchEquityReport(
   });
 
   const url = `${API_BASE.replace(/\/$/, "")}/equity_report?${params}`;
-  console.log("fetchEquityReport:", url);
 
-  const response = await fetch(url, {
+  const response = await apiFetch(url, {
     method: "GET",
     headers: {
       Accept: "application/json",
@@ -184,15 +214,13 @@ export async function fetchEquityReport(
   const text = await response.text();
 
   if (!response.ok) {
-    throw new Error(`Backend error ${response.status}: ${text.slice(0, 500)}`);
+    throw new Error(`Backend request failed (${response.status}). Check configuration or retry later.`);
   }
 
   // If HTML slipped through, show a clear error
   if (text.trim().startsWith("<")) {
     throw new Error(
-      `Expected JSON but got HTML from ${url}. First 120 chars: ${text
-        .slice(0, 120)
-        .replace(/\s+/g, " ")}`
+      "Expected JSON from the API. Check the configured backend address."
     );
   }
 
@@ -204,7 +232,8 @@ export async function fetchChunk(
   ticker: string,
   form: string,
   filingDate: string,
-  chunkId: string
+  chunkId: string,
+  indexId?: string
 ): Promise<ChunkResponse> {
   const params = new URLSearchParams({
     ticker: ticker.toUpperCase(),
@@ -213,10 +242,12 @@ export async function fetchChunk(
     chunk_id: chunkId,
   });
 
-  const response = await fetch(`${API_BASE}/filings/chunk?${params}`, {
+  if (indexId) params.set("index_id", indexId);
+  const response = await apiFetch(`${API_BASE}/filings/chunk?${params}`, {
     method: "GET",
     headers: {
       "Accept": "application/json",
+      "ngrok-skip-browser-warning": "true",
     },
   });
 
@@ -230,14 +261,16 @@ export async function fetchChunk(
 export function getPdfDownloadUrl(
   ticker: string,
   refresh: boolean = false,
-  reindex: boolean = false
+  reindex: boolean = false,
+  reportId?: string
 ): string {
   const params = new URLSearchParams({
     ticker: ticker.toUpperCase(),
-    refresh: refresh.toString(),
-    reindex: reindex.toString(),
+    refresh: "false",
+    reindex: "false",
   });
 
+  if (reportId) params.set("report_id", reportId);
   return `${API_BASE}/equity_report.pdf?${params}`;
 }
 

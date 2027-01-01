@@ -50,7 +50,7 @@ function CitationRow({
               • {citation.section}
             </span>
           )}
-          {citation.score !== undefined && (
+          {citation.score != null && (
             <Badge variant="outline" className="text-xs ml-auto hidden md:inline-flex">
               {citation.score.toFixed(2)}
             </Badge>
@@ -75,6 +75,7 @@ function CitationRow({
         filingDate={filing.filing_date || ""}
         chunkId={citation.chunk_id}
         sourceUrl={citation.source_url}
+        indexId={filing.index_id}
       />
     </>
   );
@@ -142,14 +143,10 @@ export function RagSectionPanel({
                         {section.bullets.map((bullet, bIdx) => (
                           <div key={bIdx} className="bullet-item">
                             <div className="bullet-marker" />
-                            <p
-                              dangerouslySetInnerHTML={{
-                                __html: bullet.replace(
-                                  /\*\*(.*?)\*\*/g,
-                                  "<strong>$1</strong>"
-                                ),
-                              }}
-                            />
+                            <p>{bullet.split(/(\*\*.*?\*\*)/g).map((part, i) =>
+                              part.startsWith("**") && part.endsWith("**")
+                                ? <strong key={i}>{part.slice(2, -2)}</strong> : part
+                            )}</p>
                           </div>
                         ))}
                       </div>
@@ -157,6 +154,15 @@ export function RagSectionPanel({
                       <p className="text-sm text-muted-foreground">
                         No data available
                       </p>
+                    )}
+                    {section.citations?.length > 0 && (
+                      <div className="space-y-1">
+                        <p className="text-xs text-muted-foreground">Retrieved filing context</p>
+                        {section.citations.map((citation, index) => (
+                          <CitationRow key={citation.evidence_id || citation.chunk_id}
+                            citation={citation} ticker={ticker} filing={filing} index={index} />
+                        ))}
+                      </div>
                     )}
                   </div>
                 </AccordionContent>

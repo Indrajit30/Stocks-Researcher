@@ -35,6 +35,10 @@ def _ask_from_filing_chunks(
                 "chunk_id": ch["chunk_id"],
                 "section": ch["section"],
                 "source_url": source_url,
+                "evidence_id": ch.get('evidence_id'),
+                "accession_number": ch.get('metadata', {}).get('accession_number'),
+                "filing_date": ch.get('metadata', {}).get('filing_date'),
+                "period_end": ch.get('metadata', {}).get('report_date'),
             }
         )
 
@@ -68,59 +72,21 @@ Answer in 5–8 bullet points.
     return {"bullets": bullets, "citations": citations}
 
 
-def build_business_and_swot(
-    ticker: str,
-    filing_chunks: List[Dict[str, Any]],
-    source_url: str,
-) -> Dict[str, Any]:
-    # Business understanding
-    q_segments = "Describe the company's operating segments and how each generates revenue."
-    q_revchar = "Describe revenue characteristics: recurring/subscription vs transactional, and any seasonality or cyclicality."
-    q_geo = "Where does the company operate geographically? Mention key markets/regions if stated."
-    q_kpis = "List the key performance indicators (KPIs) or operating metrics the company emphasizes."
+BUSINESS_TASKS = {
+    'segments': ("Describe the company's operating segments and how each generates revenue.", 10),
+    'revenue_characteristics': ('Describe revenue characteristics: recurring/subscription vs transactional, and any seasonality or cyclicality.', 8),
+    'geographies': ('Where does the company operate geographically? Mention key markets/regions if stated.', 8),
+    'kpis': ('List the key performance indicators (KPIs) or operating metrics the company emphasizes.', 10),
+    'strengths': ("From this filing, what are the company's strengths or competitive advantages?", 10),
+    'weaknesses': ("From this filing, what are the company's weaknesses, constraints, or pressure points?", 10),
+    'opportunities': ('From this filing, what opportunities or growth drivers are described (new investments, products, markets)?', 10),
+    'threats': ('From this filing, what threats or major risks are highlighted (competition, regulation, cyber, macro, etc.)?', 12),
+}
 
-    segments = _ask_from_filing_chunks(filing_chunks, q_segments, source_url, top_k=10)
-    revchar = _ask_from_filing_chunks(filing_chunks, q_revchar, source_url, top_k=8)
-    geos = _ask_from_filing_chunks(filing_chunks, q_geo, source_url, top_k=8)
-    kpis = _ask_from_filing_chunks(filing_chunks, q_kpis, source_url, top_k=10)
 
-    # SWOT
-    s_strengths = _ask_from_filing_chunks(
-        filing_chunks,
-        "From this filing, what are the company's strengths or competitive advantages?",
-        source_url,
-        top_k=10,
-    )
-    s_weaknesses = _ask_from_filing_chunks(
-        filing_chunks,
-        "From this filing, what are the company's weaknesses, constraints, or pressure points?",
-        source_url,
-        top_k=10,
-    )
-    s_opportunities = _ask_from_filing_chunks(
-        filing_chunks,
-        "From this filing, what opportunities or growth drivers are described (new investments, products, markets)?",
-        source_url,
-        top_k=10,
-    )
-    s_threats = _ask_from_filing_chunks(
-        filing_chunks,
-        "From this filing, what threats or major risks are highlighted (competition, regulation, cyber, macro, etc.)?",
-        source_url,
-        top_k=12,
-    )
-
-    return {
-        "business": {
-            "segments": segments,
-            "revenue_characteristics": revchar,
-            "geographies": geos,
-            "kpis": kpis,
-        },
-        "swot": {
-            "strengths": s_strengths,
-            "weaknesses": s_weaknesses,
-            "opportunities": s_opportunities,
-            "threats": s_threats,
-        },
-    }
+def build_business_and_swot(ticker, filing_chunks, source_url):
+    # Compatibility entry point; report_workflow flattens these tasks into its pool.
+    results = {name: _ask_from_filing_chunks(filing_chunks, question, source_url, top_k=k)
+               for name, (question, k) in BUSINESS_TASKS.items()}
+    return {'business': {key: results[key] for key in list(BUSINESS_TASKS)[:4]},
+            'swot': {key: results[key] for key in list(BUSINESS_TASKS)[4:]}}

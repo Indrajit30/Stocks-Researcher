@@ -1,0 +1,21 @@
+data/
+.env
+backend/__pycache__
+**/__pycache__/
+*.py[cod]
+.DS_Store
+myenv/
+venv/
+.venv/
+node_modules/
+frontend/dist/
+.env.*
+!.env.example
+!frontend/.env.example
+# Locally imported noncommercial/licensed benchmark data is not product data.
+evals/local/
+frontend/test-results/
+frontend/playwright-report/
+# Generated benchmark results belong in data/; ignore historical output paths too.
+docs/benchmarks/
+.venv-mcp/

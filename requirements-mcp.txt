@@ -1,0 +1,7 @@
+# Optional dependency resolution inputs. For use, install requirements-mcp.lock
+# into a separate venv, not alongside the API lock: SDK v2's httpx2 needs newer
+# IDNA. The API's existing requirements.lock and httpx 0.28 pins stay unchanged.
+mcp==2.4.1
+mcp-types==2.4.1
+# Compatible with the separately optional OpenTelemetry 1.39.1 SDK.
+opentelemetry-api==1.39.1

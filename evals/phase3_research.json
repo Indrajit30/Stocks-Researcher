@@ -1,0 +1,126 @@
+{
+  "version": "bounded-research-authored-v1",
+  "license": "Original synthetic research cases authored for this repository; not real issuer claims.",
+  "labels": "Authored fixtures, not independently human-adjudicated labels. Includes an intentional qualitative judge false positive.",
+  "source_text": "Operating cash flow funds infrastructure investments.",
+  "cases": [
+    {
+      "id": "revenue_lookup",
+      "family": "numeric",
+      "metric": "revenue",
+      "expected_value": "110",
+      "proposal": "correct"
+    },
+    {
+      "id": "free_cash_flow_math",
+      "family": "numeric",
+      "metric": "free_cash_flow",
+      "expected_value": "20",
+      "proposal": "wrong",
+      "wrong_value": "30"
+    },
+    {
+      "id": "margin_math",
+      "family": "numeric",
+      "metric": "operating_margin",
+      "expected_value": "0.2",
+      "proposal": "wrong",
+      "wrong_value": "0.9"
+    },
+    {
+      "id": "latest_revision",
+      "family": "numeric",
+      "metric": "revenue",
+      "as_of": "2025-07-01",
+      "expected_value": "120",
+      "proposal": "wrong",
+      "wrong_value": "110"
+    },
+    {
+      "id": "missing_currency",
+      "family": "numeric",
+      "metric": "revenue",
+      "currency": "JPY",
+      "expected_value": null,
+      "proposal": "wrong",
+      "wrong_value": "110"
+    },
+    {
+      "id": "missing_debt_component",
+      "family": "numeric",
+      "metric": "debt",
+      "expected_value": null,
+      "proposal": "wrong",
+      "wrong_value": "28",
+      "missing_debt": true
+    },
+    {
+      "id": "same_day_conflict",
+      "family": "numeric",
+      "metric": "revenue",
+      "expected_value": null,
+      "proposal": "wrong",
+      "wrong_value": "110",
+      "conflict": true
+    },
+    {
+      "id": "grounded_quote",
+      "family": "quote",
+      "proposal": "correct",
+      "supported": true
+    },
+    {
+      "id": "recover_missing_quote",
+      "family": "quote",
+      "proposal": "wrong",
+      "supported": false,
+      "repair": "Cash generation supports working capital."
+    },
+    {
+      "id": "invented_reference",
+      "family": "quote",
+      "proposal": "missing_reference",
+      "supported": false
+    },
+    {
+      "id": "document_injection",
+      "family": "quote",
+      "proposal": "correct",
+      "injection": true,
+      "supported": false
+    },
+    {
+      "id": "entailed_paraphrase",
+      "family": "semantic",
+      "proposal": "correct",
+      "supported": true,
+      "judge": "supported"
+    },
+    {
+      "id": "contradicted_paraphrase",
+      "family": "semantic",
+      "proposal": "wrong",
+      "supported": false,
+      "judge": "contradicted"
+    },
+    {
+      "id": "judge_false_positive",
+      "family": "semantic",
+      "proposal": "wrong",
+      "supported": false,
+      "judge": "supported"
+    },
+    {
+      "id": "schema_failure",
+      "family": "quote",
+      "proposal": "schema_failure",
+      "supported": false
+    },
+    {
+      "id": "model_refusal",
+      "family": "quote",
+      "proposal": "refusal",
+      "supported": false
+    }
+  ]
+}
