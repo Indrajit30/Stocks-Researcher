@@ -16,4 +16,6 @@ frontend/dist/
 evals/local/
 frontend/test-results/
 frontend/playwright-report/
+# Generated benchmark results belong in data/; ignore historical output paths too.
+docs/benchmarks/
 .venv-mcp/

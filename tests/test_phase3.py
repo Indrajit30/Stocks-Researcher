@@ -422,6 +422,35 @@ class Phase3Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 select_model('judge')
 
+    def test_luna_and_optional_terra_use_compatible_requests(self):
+        original = self.fixture.chat
+        calls = []
+        def response(**kwargs):
+            calls.append(kwargs)
+            result = original(**kwargs)
+            result.choices[0].message.content = '{"claims": []}'
+            return result
+        self.fixture.client.chat.completions.create = response
+        for model in ('gpt-6-luna', 'gpt-6.1-terra'):
+            with self.subTest(model=model), override_setting('model_balanced', model):
+                role, chosen, profile = select_model('synthesize')
+                LLMClient(chosen).summarize('fixture', 'fixture')
+                result = LLMClient(chosen).structured('fixture', '{}', DraftAnswer, profile=profile)
+                self.assertEqual(result.claims, [])
+                for request in calls[-2:]:
+                    self.assertEqual(request['model'], model)
+                    self.assertIn('max_completion_tokens', request)
+                    self.assertNotIn('max_tokens', request)
+                    self.assertNotIn('temperature', request)
+                    self.assertEqual(request['reasoning_effort'], 'none')
+
+    def test_luna_standard_report_keeps_all_sections(self):
+        with override_setting('model', 'gpt-6-luna'):
+            report = api.equity_report('MSFT')
+        self.assertEqual(report['status'], 'complete')
+        self.assertEqual(self.fixture.counts['llm_calls'], 14)
+        self.assertEqual(len(report['sections']), 4)
+
     def test_structured_provider_schema_and_one_repair(self):
         original = self.fixture.chat
         calls = []

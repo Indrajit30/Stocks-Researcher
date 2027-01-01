@@ -25,7 +25,7 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.samples <= 500: parser.error('samples must be 1..500')
     os.environ.update(OPENAI_API_KEY='fixture', FMP_API_KEY='fixture', NEWS_API_KEY='fixture',
-        TELEMETRY_LOG='false', OTEL_ENABLED='false', PROVIDER_MIN_INTERVAL='0', RESEARCH_EXACT_CACHE='false')
+        TELEMETRY_LOG='false', USAGE_LEDGER_ENABLED='false', OTEL_ENABLED='false', PROVIDER_MIN_INTERVAL='0', RESEARCH_EXACT_CACHE='false')
     from backend.services import cache, financial_facts
     from backend.services.financial_facts import FactStore
     from backend.services.jobs import JobStore, TERMINAL

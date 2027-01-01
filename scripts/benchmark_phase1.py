@@ -47,7 +47,7 @@ def main():
                       MODEL_FAST='gpt-4o-mini', MODEL_BALANCED='gpt-4o-mini', MODEL_STRONG='',
                       REPORT_VERIFY_CLAIMS='false', RESEARCH_EXACT_CACHE='false',
                       RETRIEVAL_MODE='dense', RERANK_REPORTS='false',
-                      PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false')
+                      PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false', USAGE_LEDGER_ENABLED='false')
     from tests.fixture_runtime import FixtureRuntime, HTML
     output = args.output.resolve()
     revision = subprocess.check_output(['git', 'rev-parse', args.baseline_ref or 'HEAD'], cwd=ROOT, text=True).strip()

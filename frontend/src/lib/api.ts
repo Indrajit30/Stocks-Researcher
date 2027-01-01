@@ -121,6 +121,7 @@ export interface ApiError {
   step: string;
   error_type: string;
   message: string;
+  http_status?: number;
 }
 
 export interface CapexFinancing {

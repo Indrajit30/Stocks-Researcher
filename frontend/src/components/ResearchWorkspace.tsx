@@ -60,8 +60,7 @@ export function ResearchWorkspace() {
         })}
       </article>)}
       {result.errors.map((error, i) => <p key={i} role="alert" className="text-sm text-destructive">{error.step}: {error.message}</p>)}
-      <details className="text-sm"><summary className="cursor-pointer">Tool outcomes and usage</summary><ul>{result.tools.map(tool => <li key={tool.task_id}>{tool.tool.replace(/_/g, " ")}: {tool.status}{tool.message ? ` · ${tool.message}` : ""}</li>)}</ul>
-        <p>Estimated OpenAI cost: ${result.telemetry.estimated_cost_usd?.toFixed(5) || "0"}{result.telemetry.usage_complete === false ? " · usage incomplete" : ""}</p></details>
+      <details className="text-sm"><summary className="cursor-pointer">Tool outcomes</summary><ul>{result.tools.map(tool => <li key={tool.task_id}>{tool.tool.replace(/_/g, " ")}: {tool.status}{tool.message ? ` · ${tool.message}` : ""}</li>)}</ul></details>
       <p className="text-xs text-muted-foreground">Support checks source consistency and arithmetic. A quoted excerpt does not establish truth or completeness.</p>
       {result.research_id && <Button variant="outline" onClick={async () => { setPdfError(""); try { await downloadPdf(`/research/${result.research_id}.pdf?ticker=${encodeURIComponent(result.ticker || "")}`, `${result.ticker}_research.pdf`); } catch (reason) { setPdfError(reason instanceof Error ? reason.message : "PDF unavailable."); } }}>Download cited research PDF</Button>}
       {pdfError && <p role="alert" className="text-destructive">{pdfError}</p>}

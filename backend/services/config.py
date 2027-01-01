@@ -13,7 +13,7 @@ load_dotenv(ROOT / '.env')
 
 @dataclass(frozen=True)
 class Settings:
-    model: str = os.getenv('OPENAI_MODEL', 'gpt-4o-mini')
+    model: str = os.getenv('OPENAI_MODEL', 'gpt-6-luna')
     embedding_model: str = os.getenv('EMBEDDING_MODEL', 'text-embedding-3-small')
     embedding_dimensions: int = int(os.getenv('EMBEDDING_DIMENSIONS', '1536'))
     workers: int = int(os.getenv('REPORT_WORKERS', '8'))
@@ -45,8 +45,8 @@ class Settings:
     research_judge: bool = os.getenv('RESEARCH_LLM_JUDGE', 'true').lower() == 'true'
     research_exact_cache: bool = os.getenv('RESEARCH_EXACT_CACHE', 'false').lower() == 'true'
     verify_reports: bool = os.getenv('REPORT_VERIFY_CLAIMS', 'false').lower() == 'true'
-    model_fast: str = os.getenv('MODEL_FAST', os.getenv('OPENAI_MODEL', 'gpt-4o-mini'))
-    model_balanced: str = os.getenv('MODEL_BALANCED', os.getenv('OPENAI_MODEL', 'gpt-4o-mini'))
+    model_fast: str = os.getenv('MODEL_FAST', os.getenv('OPENAI_MODEL', 'gpt-6-luna'))
+    model_balanced: str = os.getenv('MODEL_BALANCED', os.getenv('OPENAI_MODEL', 'gpt-6-luna'))
     model_strong: str = os.getenv('MODEL_STRONG', '')
     research_fanout: int = int(os.getenv('RESEARCH_MAX_FANOUT', str(min(4, int(os.getenv('REPORT_WORKERS', '8'))))))
     prompt_version: str = 'v1'

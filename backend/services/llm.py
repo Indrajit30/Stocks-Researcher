@@ -34,6 +34,15 @@ class LLMClient:
 
     def summarize(self, system, user):
         trace = current_trace.get() or Trace()
+        from backend.services.model_router import capabilities
+        profile = capabilities()['models'].get(self.model)
+        if not profile:
+            raise LLMError('Configure model capabilities before generation')
+        options = {profile['token_parameter']: settings.max_output_tokens}
+        if profile.get('temperature') is not None:
+            options['temperature'] = profile['temperature']
+        if profile.get('reasoning_effort'):
+            options['reasoning_effort'] = profile['reasoning_effort']
 
         def call():
             reservation = trace.reserve(self.model, len((system + user).encode()) + 64,
@@ -44,7 +53,7 @@ class LLMClient:
                     response = self.client.chat.completions.create(
                         model=self.model,
                         messages=[{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
-                        temperature=0.2, max_tokens=settings.max_output_tokens,
+                        **options,
                         timeout=min(settings.provider_timeout, trace.remaining()))
                 except Exception:
                     trace.usage(self.model, None, reservation, elapsed_ms=round((time.monotonic() - started) * 1000, 3))

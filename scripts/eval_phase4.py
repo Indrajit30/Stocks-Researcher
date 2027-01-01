@@ -44,7 +44,7 @@ def main():
     args = parser.parse_args()
     os.environ.update(OPENAI_API_KEY='fixture', FMP_API_KEY='fixture', NEWS_API_KEY='fixture',
         OPENAI_MODEL='gpt-4o-mini', MODEL_FAST='gpt-4o-mini', MODEL_BALANCED='gpt-4o-mini', MODEL_STRONG='',
-        EMBEDDING_DIMENSIONS='32', TELEMETRY_LOG='false', OTEL_ENABLED='false', PROVIDER_MIN_INTERVAL='0',
+        EMBEDDING_DIMENSIONS='32', TELEMETRY_LOG='false', USAGE_LEDGER_ENABLED='false', OTEL_ENABLED='false', PROVIDER_MIN_INTERVAL='0',
         RETRIEVAL_MODE='hybrid', RESEARCH_EXACT_CACHE='false', RESEARCH_LLM_JUDGE='false', RESEARCH_LLM_PLANNER='true')
     import faiss
     import numpy as np

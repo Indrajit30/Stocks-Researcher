@@ -47,7 +47,7 @@ const Index = () => {
       if (data._errors && data._errors.length > 0) {
         toast({
           title: "Report generated with warnings",
-          description: `${data._errors.length} non-fatal error(s) occurred. Check the Reliability panel for details.`,
+          description: "Some information could not be included. See Reliability & Diagnostics for an explanation.",
           variant: "default",
         });
       }
@@ -120,7 +120,7 @@ const Index = () => {
         {/* Report Content */}
         {report && !isLoading && (
           <div className="space-y-6">
-            <p className="text-sm text-muted-foreground">As of {report.asof || "unknown"} · {report.status || "complete"} · cache {report.cache_status || "unknown"} · {report.verification?.enabled ? "claim checks enabled; see individual statuses" : "generated analysis — claims not verified"}</p>
+            <p className="text-sm text-muted-foreground">As of {report.asof || "unknown"} · {report.verification?.enabled ? "Claim checks enabled; see individual statuses." : "AI-generated analysis; claims have not been independently verified."}</p>
             {report.freshness && <details className="text-xs text-muted-foreground"><summary className="cursor-pointer">Source freshness</summary><ul>{Object.entries(report.freshness).map(([name, source]) => <li key={name}>{name.replace(/_/g, " ")}: checked {new Date(source.fetched_at * 1000).toLocaleString()}</li>)}</ul></details>}
             {/* Company Overview */}
             <CompanyOverview

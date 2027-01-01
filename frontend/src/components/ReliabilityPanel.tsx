@@ -1,12 +1,9 @@
 import { ApiError } from "@/lib/api";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+import { explainReportError } from "@/lib/diagnostics";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle, Clock, ChevronDown, Settings } from "lucide-react";
+import { AlertTriangle, ChevronDown, Settings } from "lucide-react";
 import { useState } from "react";
 
 interface ReliabilityPanelProps {
@@ -14,19 +11,11 @@ interface ReliabilityPanelProps {
   errors?: ApiError[];
 }
 
-export function ReliabilityPanel({ timings, errors }: ReliabilityPanelProps) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const hasData = (timings && Object.keys(timings).length > 0) || (errors && errors.length > 0);
-
-  if (!hasData) {
-    return null;
-  }
-
-  // Sort timings by duration (slowest first)
-  const sortedTimings = timings
-    ? Object.entries(timings).sort(([, a], [, b]) => b - a)
-    : [];
+export function ReliabilityPanel({ timings, errors = [] }: ReliabilityPanelProps) {
+  const [isOpen, setIsOpen] = useState(errors.length > 0);
+  const sortedTimings = Object.entries(timings || {}).sort(([, a], [, b]) => b - a);
+  if (!sortedTimings.length && !errors.length) return null;
+  const total = timings?.report_total;
 
   return (
     <Card className="animate-fade-in">
@@ -36,74 +25,38 @@ export function ReliabilityPanel({ timings, errors }: ReliabilityPanelProps) {
             <CardTitle className="flex items-center gap-2 text-sm font-medium">
               <Settings className="h-4 w-4 text-muted-foreground" />
               Reliability & Diagnostics
-              {errors && errors.length > 0 && (
-                <Badge variant="destructive" className="text-xs">
-                  {errors.length} warning{errors.length > 1 ? "s" : ""}
-                </Badge>
-              )}
+              {errors.length > 0 && <Badge variant="destructive" className="text-xs">{errors.length} warning{errors.length > 1 ? "s" : ""}</Badge>}
             </CardTitle>
-            <ChevronDown
-              className={`h-4 w-4 text-muted-foreground transition-transform ${
-                isOpen ? "rotate-180" : ""
-              }`}
-            />
+            <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
           </CollapsibleTrigger>
         </CardHeader>
-
         <CollapsibleContent>
           <CardContent className="pt-0 space-y-4">
-            {/* Errors */}
-            {errors && errors.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                  <AlertTriangle className="h-3 w-3" />
-                  Non-fatal Errors
-                </h4>
-                <div className="space-y-2">
-                  {errors.map((error, idx) => (
-                    <div
-                      key={idx}
-                      className="p-2 rounded bg-destructive/10 border border-destructive/20 text-xs"
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <Badge variant="outline" className="text-xs">
-                          {error.step}
-                        </Badge>
-                        <span className="font-mono text-destructive">
-                          {error.error_type}
-                        </span>
-                      </div>
-                      <p className="text-muted-foreground">{error.message}</p>
-                    </div>
-                  ))}
-                </div>
+            {errors.length > 0 && <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Your report is available, but some information could not be included.</p>
+              {errors.map((error, idx) => {
+                const { title, explanation, impact } = explainReportError(error);
+                return <div key={idx} className="p-3 rounded bg-destructive/10 border border-destructive/20 space-y-1 text-sm">
+                  <h4 className="font-medium flex items-center gap-2"><AlertTriangle className="h-4 w-4 shrink-0" />{title}</h4>
+                  <p>{explanation}</p>
+                  <p className="text-muted-foreground">{impact}</p>
+                </div>;
+              })}
+            </div>}
+            {total !== undefined && <p className="text-sm text-muted-foreground">Report prepared in {(total / 1000).toFixed(1)} seconds.</p>}
+            <details className="text-xs text-muted-foreground">
+              <summary className="cursor-pointer">Technical details</summary>
+              <div className="mt-3 space-y-3">
+                {errors.length > 0 && <ul className="space-y-1">{errors.map((error, idx) => <li key={idx} className="font-mono break-words">{error.step} · {error.error_type}{error.http_status ? ` · HTTP ${error.http_status}` : ""}</li>)}</ul>}
+                {sortedTimings.length > 0 && <div>
+                  <p className="mb-2">Some steps run in parallel; their times do not add up to the total.</p>
+                  {sortedTimings.map(([key, value]) => <div key={key} className="flex items-center justify-between gap-4 py-1">
+                    <span className="font-mono break-all">{key}</span>
+                    <span className="shrink-0">{value >= 1000 ? `${(value / 1000).toFixed(2)}s` : `${value.toFixed(0)}ms`}</span>
+                  </div>)}
+                </div>}
               </div>
-            )}
-
-            {/* Timings */}
-            {sortedTimings.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                  <Clock className="h-3 w-3" />
-                  Execution Timings (slowest first)
-                </h4>
-                <div className="space-y-1">
-                  {sortedTimings.map(([key, value]) => (
-                    <div
-                      key={key}
-                      className="flex items-center justify-between py-1 px-2 rounded bg-muted/50 text-xs"
-                    >
-                      <span className="font-mono">{key}</span>
-                      <span className="text-muted-foreground">
-                        {value >= 1000
-                          ? `${(value / 1000).toFixed(2)}s`
-                          : `${value.toFixed(0)}ms`}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            </details>
           </CardContent>
         </CollapsibleContent>
       </Collapsible>

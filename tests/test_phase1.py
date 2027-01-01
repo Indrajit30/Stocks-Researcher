@@ -24,7 +24,7 @@ os.environ.update(FMP_API_KEY='fixture', OPENAI_API_KEY='fixture', NEWS_API_KEY=
                   RESEARCH_LLM_JUDGE='true', RESEARCH_LLM_PLANNER='true', RESEARCH_ENABLED='true',
                   RETRIEVAL_MODE='dense', RERANK_REPORTS='false',
                   API_AUTH_TOKEN='', API_RATE_PER_MINUTE='1000', API_EXPENSIVE_PER_MINUTE='1000', OTEL_ENABLED='false',
-                  PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false')
+                  PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false', USAGE_LEDGER_ENABLED='false')
 
 from fastapi.testclient import TestClient
 from backend import main as api
@@ -53,6 +53,19 @@ def override_setting(name, value):
 
 
 class Phase1Tests(unittest.TestCase):
+    def test_parallel_provider_errors_keep_status_without_secrets(self):
+        import requests
+        for status in (402, 403, 429, 503):
+            with self.subTest(status=status):
+                response = NS(status_code=status, url='https://example.test/?apikey=private-key', text='private provider response')
+                def fail():
+                    raise requests.HTTPError('private-key in provider URL', response=response)
+                values, errors = execution.parallel({'financial_snapshot': fail, 'profile': lambda: {'name': 'Fixture'}})
+                self.assertEqual(values['profile']['name'], 'Fixture')
+                self.assertEqual(errors[0]['http_status'], status)
+                self.assertEqual(errors[0]['error_type'], 'HTTPError')
+                self.assertNotIn('private', json.dumps(errors))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)

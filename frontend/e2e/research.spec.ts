@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 test("research reconnect resumes one job, renders source status and downloads its PDF", async ({ page }) => {
   let submissions = 0, streams = 0, reads = 0;
   const result = { ticker: "HOLD", as_of: "2024-11-15", research_id: "snapshot_1", status: "complete",
-    answer: "Revenue was 123 USD.", clarifications: [], errors: [], tools: [], telemetry: { estimated_cost_usd: 0, usage_complete: true },
+    answer: "Revenue was 123 USD.", clarifications: [], errors: [], tools: [], telemetry: { estimated_cost_usd: 0.01234, usage_complete: true },
     claims: [{ claim_id: "c1", text: "Revenue was 123 USD.", status: "supported", reason_code: "numeric_match", confidence_signals: [],
       numbers: [{ value: "123", unit: "USD", period_end: "2024-09-30" }], evidence_ids: ["e1"] }],
     evidence: [{ evidence_id: "e1", text: "Quarterly revenue: 123 USD.", source_url: "https://example.test/filing", available_date: "2024-11-05", period_end: "2024-09-30" }] };
@@ -43,6 +43,9 @@ test("research reconnect resumes one job, renders source status and downloads it
   await page.getByLabel("Question", { exact: true }).fill("What was quarterly revenue?");
   await page.getByRole("button", { name: "Start research", exact: true }).click();
   await expect(page.getByRole("heading", { name: "HOLD · complete" })).toBeVisible();
+  await expect(page.locator('section[aria-label="Research progress"]')).toHaveCount(0);
+  await page.getByText("Tool outcomes", { exact: true }).click();
+  await expect(page.getByText(/Estimated OpenAI cost|usage incomplete|0\.01234/)).toHaveCount(0);
   await page.getByText("Source excerpt ·", { exact: false }).click();
   await expect(page.getByRole("link", { name: "Open source" })).toHaveAttribute("href", "https://example.test/filing");
   await expect(page.getByText("c1 · supported · numeric match")).toBeVisible();
@@ -56,16 +59,25 @@ test("research reconnect resumes one job, renders source status and downloads it
 
 test("standard report preserves visual sections and explicitly labels unverified output", async ({ page }) => {
   const report = { ticker: "HOLD", asof: "2024-11-15", status: "partial", report_id: "report_snapshot", company: { name: "Fixture Holdings" },
-    metrics: {}, filing: {}, sections: [], _errors: [{ step: "news", error_type: "Unavailable", message: "News unavailable." }],
+    metrics: {}, filing: {}, sections: [], _errors: [{ step: "financial_snapshot", error_type: "HTTPError", http_status: 402, message: "Stage unavailable." }],
+    _timings_ms: { report_total: 24500, llm: 47700 },
     verification: { enabled: false, status: "not_run" }, cache_status: "miss" };
-  const job = { id: "report_job", kind: "report", status: "complete", seq: 1, result: report, expires: 2556057600 };
+  const job = { id: "report_job", kind: "report", status: "partial", seq: 1, result: report, expires: 2556057600 };
   await page.route("**/mock-api/**", route => route.request().url().includes("/events") ? route.fulfill({ contentType: "text/event-stream", body: 'id: 1\nevent: final\ndata: {"seq":1,"job_id":"report_job","type":"final","stage":"finalize","status":"partial"}\n\n' }) : route.fulfill({ json: job }));
   await page.goto("/");
   await page.getByPlaceholder("Enter ticker (e.g., MSFT)").fill("HOLD");
   await page.getByRole("button", { name: /Generate Report/ }).click();
   await expect(page.getByRole("heading", { name: "Fixture Holdings" })).toBeVisible();
-  await expect(page.getByText(/generated analysis — claims not verified/)).toBeVisible();
+  await expect(page.getByText(/AI-generated analysis; claims have not been independently verified/)).toBeVisible();
   await expect(page.getByRole("button", { name: /Download PDF One-Pager/ })).toBeVisible();
+  await expect(page.locator('section[aria-label="Research progress"]')).toHaveCount(0);
+  await expect(page.getByText(/Recent stages|retained until|Reconnect to job|verification pending/)).toHaveCount(0);
+  await expect(page.getByText(/FMP requires a subscription that includes this data/)).toBeVisible();
+  await expect(page.getByText(/Some financial metrics are missing/)).toBeVisible();
+  await expect(page.getByText("Report prepared in 24.5 seconds.")).toBeVisible();
+  await expect(page.getByText(/financial_snapshot · HTTPError/)).not.toBeVisible();
+  await page.getByText("Technical details", { exact: true }).click();
+  await expect(page.getByText(/financial_snapshot · HTTPError · HTTP 402/)).toBeVisible();
 });
 
 test("a network drop affecting both events and status recovers without resubmission", async ({ page }) => {
@@ -91,4 +103,14 @@ test("a network drop affecting both events and status recovers without resubmiss
   await page.getByRole("button", { name: "Start research", exact: true }).click();
   await expect(page.getByRole("heading", { name: "HOLD · abstained" })).toBeVisible();
   expect(submissions).toBe(1); expect(streams).toBe(2);
+});
+
+test("failed requests keep a helpful message without exposing internal job details", async ({ page }) => {
+  const job = { id: "failed_job", kind: "report", status: "failed", seq: 1, result: null, expires: 2556057600 };
+  await page.route("**/mock-api/**", route => route.request().url().includes("/events") ? route.fulfill({ contentType: "text/event-stream", body: 'id: 1\nevent: error\ndata: {"job_id":"failed_job","seq":1,"type":"error","stage":"queue","status":"failed"}\n\n' }) : route.fulfill({ json: job }));
+  await page.goto("/");
+  await page.getByPlaceholder("Enter ticker (e.g., MSFT)").fill("HOLD");
+  await page.getByRole("button", { name: /Generate Report/ }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "We couldn’t finish this request" })).toBeVisible();
+  await expect(page.getByText(/failed_job|retained until|Recent stages/)).toHaveCount(0);
 });

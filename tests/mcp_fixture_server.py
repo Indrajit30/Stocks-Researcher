@@ -10,7 +10,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.environ.update(OPENAI_API_KEY='fixture', FMP_API_KEY='fixture', NEWS_API_KEY='fixture',
-    SEC_USER_AGENT='Fixture (fixture@example.test)', EMBEDDING_DIMENSIONS='8', TELEMETRY_LOG='false',
+    SEC_USER_AGENT='Fixture (fixture@example.test)', EMBEDDING_DIMENSIONS='8', TELEMETRY_LOG='false', USAGE_LEDGER_ENABLED='false',
     OTEL_ENABLED='false', PROVIDER_MIN_INTERVAL='0', MCP_ENABLED='true', MCP_ALLOW_LIVE='false', MCP_ALLOW_GENERATION='false')
 
 

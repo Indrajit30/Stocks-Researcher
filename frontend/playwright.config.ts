@@ -11,7 +11,8 @@ export default defineConfig({
     launchOptions: process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : {},
   },
   webServer: {
-    command: "npm run dev -- --port 4173 --strictPort",
+    // The isolated mock API server can run alongside the user's app on 5173.
+    command: "npm run dev -- --port 4173 --strictPort --bypass-lock",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: false,
     env: { VITE_API_BASE_URL: "http://127.0.0.1:4173/mock-api" },

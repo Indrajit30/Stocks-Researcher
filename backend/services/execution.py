@@ -105,6 +105,12 @@ def parallel(branches):
             try:
                 values[name] = future.result()
             except Exception as exc:
-                errors.append({'step': name, 'error_type': type(exc).__name__,
-                               'message': 'Stage unavailable; retry later or check server configuration.'})
+                error = {'step': name, 'error_type': type(exc).__name__,
+                         'message': 'Stage unavailable; retry later or check server configuration.'}
+                # Provider URLs can contain API keys. Keep only safe metadata.
+                response = getattr(exc, 'response', None)
+                status = getattr(response, 'status_code', None)
+                if isinstance(status, int) and 400 <= status <= 599:
+                    error['http_status'] = status
+                errors.append(error)
     return values, errors

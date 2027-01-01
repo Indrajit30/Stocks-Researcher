@@ -1,12 +1,40 @@
 {
-  "version": "official-chat-capabilities-2026-12-30",
+  "version": "official-chat-capabilities-2027-01-01",
   "sources": [
     "https://developers.openai.com/api/docs/models/gpt-4o-mini",
     "https://developers.openai.com/api/docs/models/gpt-5.2",
-    "https://developers.openai.com/api/docs/guides/structured-outputs"
+    "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
   ],
   "models": {
-    "gpt-4o-mini": {"structured_outputs": true, "token_parameter": "max_tokens", "temperature": 0.2, "reasoning_effort": null, "status": "deprecated_baseline"},
-    "gpt-5.2": {"structured_outputs": true, "token_parameter": "max_completion_tokens", "temperature": null, "reasoning_effort": "none", "status": "optional_account_availability_unverified"}
+    "gpt-4o-mini": {
+      "structured_outputs": true,
+      "token_parameter": "max_tokens",
+      "temperature": 0.2,
+      "reasoning_effort": null,
+      "status": "deprecated_baseline"
+    },
+    "gpt-5.2": {
+      "structured_outputs": true,
+      "token_parameter": "max_completion_tokens",
+      "temperature": null,
+      "reasoning_effort": "none",
+      "status": "optional_account_availability_unverified"
+    },
+    "gpt-6-luna": {
+      "structured_outputs": true,
+      "token_parameter": "max_completion_tokens",
+      "temperature": null,
+      "reasoning_effort": "none",
+      "status": "documented_account_availability_unverified"
+    },
+    "gpt-6.1-terra": {
+      "structured_outputs": true,
+      "token_parameter": "max_completion_tokens",
+      "temperature": null,
+      "reasoning_effort": "none",
+      "status": "documented_account_availability_unverified"
+    }
   }
 }

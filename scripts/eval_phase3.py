@@ -24,7 +24,7 @@ def main():
     args = parser.parse_args()
     os.environ.update(OPENAI_API_KEY='fixture', FMP_API_KEY='fixture', NEWS_API_KEY='fixture',
         OPENAI_MODEL='gpt-4o-mini', MODEL_FAST='gpt-4o-mini', MODEL_BALANCED='gpt-4o-mini', MODEL_STRONG='',
-        PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false', RESEARCH_EXACT_CACHE='false', RESEARCH_LLM_JUDGE='true')
+        PROVIDER_MIN_INTERVAL='0', TELEMETRY_LOG='false', USAGE_LEDGER_ENABLED='false', RESEARCH_EXACT_CACHE='false', RESEARCH_LLM_JUDGE='true')
     from backend.services import cache, financial_facts, research_graph
     from backend.services.llm import shared_client
     from backend.services.research_budget import ResearchBudget

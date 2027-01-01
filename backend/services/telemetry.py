@@ -16,6 +16,16 @@ active_stage = contextvars.ContextVar('report_stage', default='request')
 logger = logging.getLogger('stocks.telemetry')
 
 
+def effective_rates(rates, input_tokens):
+    rates = dict(rates)
+    if input_tokens > rates.get('long_context_threshold', float('inf')):
+        for key in ('input', 'cached_input', 'cache_write'):
+            if key in rates:
+                rates[key] *= 2
+        rates['output'] *= 1.5
+    return rates
+
+
 class BudgetExceeded(Exception):
     pass
 
@@ -59,7 +69,8 @@ class Trace:
         rates = self.prices['models'].get(model)
         if rates is None:
             raise BudgetExceeded('Configure model pricing before paid calls')
-        cost = (input_bound * rates['input'] + output_bound * rates['output']) / 1_000_000
+        rates = effective_rates(rates, input_bound)
+        cost = (input_bound * max(rates['input'], rates.get('cache_write', 0)) + output_bound * rates['output']) / 1_000_000
         with self.lock:
             if (self.reserved_calls + 1 > min(settings.max_calls, self.limits.get('max_model_calls', settings.max_calls)) or
                     self.reserved_tokens + input_bound + output_bound > min(settings.max_tokens, self.limits.get('max_tokens', settings.max_tokens)) or
@@ -68,6 +79,8 @@ class Trace:
             self.reserved_calls += 1
             self.reserved_tokens += input_bound + output_bound
             self.reserved_cost += cost
+        from backend.services.usage_ledger import persist
+        persist(self)
         return input_bound + output_bound, cost
 
     def reserve_tool(self):
@@ -83,8 +96,20 @@ class Trace:
         details = getattr(usage, 'prompt_tokens_details', None)
         cached = getattr(details, 'cached_tokens', 0) or 0
         rates = self.prices['models'].get(model)
-        cost = None if inp is None or rates is None else (
-            max(0, inp - cached) * rates['input'] + cached * rates['cached_input'] + out * rates['output']) / 1_000_000
+        written = getattr(details, 'cache_write_tokens', None)
+        cost_basis = 'token_rates'
+        cost = None
+        if inp is not None and rates is not None:
+            rates = effective_rates(rates, inp)
+            uncached = max(0, inp - cached)
+            if 'cache_write' in rates and written is None:
+                # Chat usage may omit writes: retain an explicit conservative estimate.
+                input_cost = uncached * max(rates['input'], rates['cache_write'])
+                cost_basis = 'cache_write_upper_bound'
+            else:
+                writes = min(uncached, written or 0)
+                input_cost = (uncached - writes) * rates['input'] + writes * rates.get('cache_write', rates['input'])
+            cost = (input_cost + cached * rates['cached_input'] + out * rates['output']) / 1_000_000
         with self.lock:
             # Failed/unknown usage remains reserved conservatively, never recorded as free.
             if inp is not None:
@@ -92,7 +117,10 @@ class Trace:
                 self.reserved_cost += cost - reservation[1]
             self.calls.append({'model': model, 'input_tokens': inp, 'cached_input_tokens': cached,
                                'output_tokens': out, 'usage_status': 'provider' if inp is not None else 'missing',
-                               'estimated_cost_usd': cost, 'stage': active_stage.get(), 'elapsed_ms': elapsed_ms})
+                               'estimated_cost_usd': cost, 'stage': active_stage.get(), 'elapsed_ms': elapsed_ms,
+                               'cache_write_tokens': written, 'cost_basis': cost_basis})
+        from backend.services.usage_ledger import persist
+        persist(self)
 
     def snapshot(self):
         with self.lock:
@@ -131,6 +159,8 @@ def timed(stage):
 
 
 def emit(trace):
+    from backend.services.usage_ledger import persist
+    persist(trace)
     if os.getenv('TELEMETRY_LOG', 'true').lower() == 'true':
         logger.info(json.dumps(trace.snapshot(), separators=(',', ':')))
     from backend.services.telemetry_export import export_trace
