@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -278,6 +279,11 @@ class Phase5Tests(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec('mcp'), 'Optional SDK is tested in the separate MCP environment/CI job')
 class MCPProtocolTests(unittest.TestCase):
+    def setUp(self):
+        # The entrypoint must work outside the checkout on Linux and macOS.
+        self.external_cwd = tempfile.TemporaryDirectory(prefix='stocks-mcp-cwd-')
+        self.addCleanup(self.external_cwd.cleanup)
+
     def test_production_entrypoint_discovers_tools_from_another_cwd_without_keys(self):
         async def discover():
             from mcp import Client
@@ -288,7 +294,7 @@ class MCPProtocolTests(unittest.TestCase):
                 'OPENAI_API_KEY': '', 'FMP_API_KEY': '', 'NEWS_API_KEY': '', 'SEC_USER_AGENT': '',
                 'TELEMETRY_LOG': 'false', 'OTEL_ENABLED': 'false'}
             params = StdioServerParameters(command=sys.executable, args=['-B', str(ROOT / 'scripts/run_mcp.py')],
-                                          cwd='/private/tmp', env=environment)
+                                          cwd=self.external_cwd.name, env=environment)
             async with Client(params, read_timeout_seconds=10) as client:
                 tools = await client.list_tools()
                 self.assertEqual(len(tools.tools), 6)
@@ -330,7 +336,7 @@ class MCPProtocolTests(unittest.TestCase):
     def test_entrypoint_defaults_disabled_and_rejects_remote_transport_arguments(self):
         environment = {**os.environ, 'MCP_ENABLED': 'false', 'MCP_ALLOW_LIVE': 'false', 'MCP_ALLOW_GENERATION': 'false'}
         command = [sys.executable, '-B', str(ROOT / 'scripts/run_mcp.py')]
-        disabled = subprocess.run(command, env=environment, cwd='/private/tmp', capture_output=True, text=True, timeout=10)
+        disabled = subprocess.run(command, env=environment, cwd=self.external_cwd.name, capture_output=True, text=True, timeout=10)
         self.assertEqual(disabled.returncode, 2); self.assertEqual(disabled.stdout, '')
         self.assertIn('disabled', disabled.stderr)
         remote = subprocess.run(command + ['--transport', 'streamable-http'], env=environment, capture_output=True, text=True, timeout=10)
